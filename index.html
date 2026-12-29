@@ -1071,7 +1071,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
         <div class="mchips-l">
           <span class="mchip onair" id="monStatus"><i class="dot"></i>ON AIR</span>
           <span class="mchip warn" id="monBlank" hidden>자막 숨김 · BLANK</span>
-          <span class="mchip sim" id="monSim" hidden><svg class="ic"><use href="#i-mic"/></svg>실시간 인식 중</span>
+          <span class="mchip sim" id="monSim" hidden><svg class="ic"><use href="#i-play"/></svg>시뮬레이션 재생 중</span>
         </div>
         <span class="mchip ghost-tag">송출 미리보기 · 16:9</span>
       </div>
@@ -1180,11 +1180,11 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
           <span class="sim-title"><svg class="ic"><use href="#i-mic"/></svg>실시간 설교 자막 시뮬레이션</span>
           <span class="sim-state" id="simState">대기</span>
         </div>
-        <p class="sim-desc">2단계에서 음성 인식·번역 엔진을 연결할 자리입니다. 지금은 샘플 설교로 인식과 번역이 자막에 흐르는 과정을 보여 줍니다.</p>
+        <p class="sim-desc">현재 선택된 순서의 자막·말씀 카드를 자동으로 흘려보내며 미리 봅니다.</p>
         <button type="button" class="btn-sim" id="simBtn"><svg class="ic"><use href="#i-play"/></svg>시뮬레이션 시작</button>
         <div class="sim-progress" id="simProg" hidden>
           <div class="sim-bar"><i id="simBarFill"></i></div>
-          <div class="sim-meta"><span id="simCount">문장 1 / 6</span><span id="simPhase"></span></div>
+          <div class="sim-meta"><span id="simCount">자막 1 / 1</span><span id="simPhase"></span></div>
         </div>
       </div>
     </section>
@@ -1514,40 +1514,6 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     ]}
   ];
 
-  /* ───────── 실시간 설교 자막 시뮬레이션 샘플 ───────── */
-  var SIM = [
-    { kr:'오늘 우리는 시편 23편에서 참 목자이신 하나님을 만납니다.',
-      tr:{ en:'Today we meet God, the true Shepherd, in Psalm 23.',
-           ja:'今日、私たちは詩編23篇で、真の羊飼いである神に出会います。',
-           zh:'今天，我们在诗篇23篇中遇见真正的牧者——神。',
-           vi:'Hôm nay, chúng ta gặp Đức Chúa Trời, Đấng Chăn Giữ chân thật, trong Thi Thiên 23.' } },
-    { kr:'다윗은 광야의 목자였고, 하나님을 자신의 목자라 고백했습니다.',
-      tr:{ en:'David was a shepherd in the wilderness, and he confessed God as his Shepherd.',
-           ja:'ダビデは荒野の羊飼いであり、神を自分の羊飼いと告白しました。',
-           zh:'大卫是旷野的牧人，他告白神为自己的牧者。',
-           vi:'Đa-vít là người chăn chiên nơi đồng vắng, và ông xưng Đức Chúa Trời là Đấng Chăn Giữ mình.' } },
-    { kr:'여호와는 나의 목자시니 내게 부족함이 없으리로다.',
-      tr:{ en:'The LORD is my shepherd; I shall not want.',
-           ja:'主はわたしの羊飼い。わたしには乏しいことがありません。',
-           zh:'耶和华是我的牧者，我必不致缺乏。',
-           vi:'Đức Giê-hô-va là Đấng chăn giữ tôi; tôi sẽ chẳng thiếu thốn gì.' } },
-    { kr:'그가 나를 푸른 품밭에 누이시며 쉴 만한 물 가로 인도하시는도다.',
-      tr:{ en:'He makes me lie down in green pastures; He leads me beside quiet waters.',
-           ja:'主はわたしを緑の牧場に伏させ、いこいの水のほとりに伴われます。',
-           zh:'他使我躺卧在青草地上，领我在可安歇的水边。',
-           vi:'Ngài cho tôi nằm nghỉ trên đồng cỏ xanh, dẫn tôi đến bên dòng nước yên tĩnh.' } },
-    { kr:'내 영혼을 소성시키시며 자기 이름을 위하여 의의 길로 인도하시는도다.',
-      tr:{ en:'He restores my soul; He guides me in paths of righteousness for His name’s sake.',
-           ja:'主はわたしの魂を生き返らせ、御名のために正しい道に導かれます。',
-           zh:'他使我的灵魂苏醒，为自己的名引导我走义路。',
-           vi:'Ngài làm linh hồn tôi tươi tỉnh lại, vì danh Ngài dẫn tôi đi trong các lối công chính.' } },
-    { kr:'우리가 무엇을 가졌든지 주님이 함께하시면 부족함이 없습니다.',
-      tr:{ en:'Whatever we have, if the Lord is with us, we lack nothing.',
-           ja:'たとえ何を持っていなくても、主が共におられれば、わたしたちには乏しいことがありません。',
-           zh:'无论我们拥有什么，只要主与我们同在，我们就一无所缺。',
-           vi:'Dù chúng ta có gì đi nữa, nếu có Chúa ở cùng, chúng ta chẳng thiếu thốn điều chi.' } }
-  ];
-
   var DEFAULTS = { style:'gradient', fsPx:78, shade:76, bottomPx:120, pos:'bottom' };
 
   /* ───────── 상태 ───────── */
@@ -1557,7 +1523,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     confirmDel:null,
     style:DEFAULTS.style, fsPx:DEFAULTS.fsPx, shade:DEFAULTS.shade, bottomPx:DEFAULTS.bottomPx, pos:DEFAULTS.pos,
     trOn:true, showKorean:true, langs:['en'],
-    sim:{ on:false, idx:0, phase:'idle', shown:0 },
+    sim:{ on:false, si:0, j:0, startJ:0, endJ:0, total:0, phase:'idle' },
     output:false, editing:null
   };
 
@@ -1606,14 +1572,13 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
   /* ───────── 렌더: 큐시트 ───────── */
   function renderQueue(){
     var q = $('#queueList');
-    var simOn = state.sim.on;
     var curSi = state.sel.si;
-    var nx = simOn ? null : nextOf(state.sel);
+    var nx = nextOf(state.sel);
     var html = '';
     SECTIONS.forEach(function(sec, si){
       var isOpen = (state.openSi === si);
-      var isLiveSec = !simOn && curSi === si;
-      var isDone = !simOn && si < curSi;
+      var isLiveSec = curSi === si && sec.slides.length > 0;
+      var isDone = si < curSi;
       var stateHtml;
       if(isLiveSec) stateHtml = '<span class="sec-state live"><i class="sdot"></i>송출 중</span>';
       else if(isDone) stateHtml = '<span class="sec-state done"><svg class="ic"><use href="#i-check"/></svg>완료</span>';
@@ -1664,20 +1629,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
 
   /* ───────── 렌더: 자막 오버레이 ───────── */
   function overlayData(){
-    var s = state.sim;
-    if(s.on){
-      var item = SIM[Math.min(s.idx, SIM.length - 1)];
-      var shown = item.kr.slice(0, s.shown);
-      var trs = [];
-      if(state.trOn){
-        LANG_ORDER.forEach(function(l){
-          if(state.langs.indexOf(l) !== -1){
-            trs.push({ tag: LANGS[l].tag, text: s.phase === 'hold' ? item.tr[l] : '번역 중…', pending: s.phase !== 'hold' });
-          }
-        });
-      }
-      return { ref:'실시간 설교 자막', live:true, text:shown, caret:(s.phase === 'kr'), trs:trs, type:'', showKorean: state.showKorean };
-    }
+    /* 시뮬레이션 중에도 현재 선택된 자막(실제 큐시트 슬라이드)을 그대로 사용합니다 */
     var sl = slideAt(state.sel.si, state.sel.j);
     if(!sl) return { ref:'', live:false, text:'', caret:false, trs:[], type:'', showKorean: state.showKorean };
     var trs2 = [];
@@ -1746,17 +1698,12 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
   /* ───────── 렌더: 현재/다음 ───────── */
   function renderNow(){
     var cur = $('#nowNow'), nx = $('#nowNext');
-    if(state.sim.on){
-      var d = overlayData();
-      cur.innerHTML = '<b class="nv-ref live">실시간</b><span class="nv-txt">' + esc(d.text || '음성 인식 대기 중…') + '</span>';
+    var sl = slideAt(state.sel.si, state.sel.j);
+    if(sl){
+      cur.innerHTML = '<b class="nv-ref' + (state.sim.on ? ' live' : '') + '">' + esc(state.sim.on ? '시뮬레이션' : (sl.ref || '자막')) + '</b><span class="nv-txt">' + esc(String(sl.text).replace(/\n/g, ' ')) + '</span>' +
+        (state.blank ? '<span class="nv-flag">숨김</span>' : '');
     } else {
-      var sl = slideAt(state.sel.si, state.sel.j);
-      if(sl){
-        cur.innerHTML = '<b class="nv-ref">' + esc(sl.ref || '자막') + '</b><span class="nv-txt">' + esc(String(sl.text).replace(/\n/g, ' ')) + '</span>' +
-          (state.blank ? '<span class="nv-flag">숨김</span>' : '');
-      } else {
-        cur.innerHTML = '<span class="nv-txt">— 자막 없음 —</span>';
-      }
+      cur.innerHTML = '<span class="nv-txt">— 자막 없음 —</span>';
     }
     var n = nextOf(state.sel);
     if(n){
@@ -1843,21 +1790,23 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
       : '<svg class="ic"><use href="#i-play"/></svg>' + (s.phase === 'done' ? '다시 시작' : '시뮬레이션 시작');
 
     var st = $('#simState');
-    st.textContent = s.on ? ({kr:'음성 인식 중', tr:'번역 중', hold:'표시 중'}[s.phase] || '실행 중') : (s.phase === 'done' ? '완료' : '대기');
+    st.textContent = s.on ? '재생 중' : (s.phase === 'done' ? '완료' : '대기');
     st.classList.toggle('is-on', s.on);
 
     var prog = $('#simProg');
     prog.hidden = !(s.on || s.phase === 'done');
+    var total = Math.max(1, s.total || 0);
+    var simSec = SECTIONS[s.si];
+    var simNo = (simSec && simSec.no) ? (simSec.no + ' ' + (simSec.title || '') + ' · ') : '';
     if(s.on){
-      var item = SIM[s.idx];
-      var frac = Math.min(1, s.shown / item.kr.length);
-      var pct = ((s.idx + (s.phase === 'hold' ? 1 : frac * .85)) / SIM.length) * 100;
+      var done = Math.max(0, Math.min(total - 1, s.j - s.startJ));
+      var pct = (done / total) * 100;
       $('#simBarFill').style.width = Math.max(4, pct).toFixed(1) + '%';
-      $('#simCount').textContent = '문장 ' + (s.idx + 1) + ' / ' + SIM.length;
-      $('#simPhase').textContent = ({kr:'음성 인식 중…', tr:'번역 중…', hold:'자막 표시 중'}[s.phase] || '');
+      $('#simCount').textContent = simNo + '자막 ' + (done + 1) + ' / ' + total;
+      $('#simPhase').textContent = '재생 중…';
     } else if(s.phase === 'done'){
       $('#simBarFill').style.width = '100%';
-      $('#simCount').textContent = '문장 ' + SIM.length + ' / ' + SIM.length;
+      $('#simCount').textContent = simNo + '자막 ' + total + ' / ' + total;
       $('#simPhase').textContent = '시뮬레이션 완료';
     }
 
@@ -1933,48 +1882,62 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     renderOverlays(); renderNow(); renderStatus();
   }
 
-  /* ───────── 실시간 자막 시뮬레이션 ───────── */
+  /* ───────── 큐시트 시뮬레이션 — 현재 선택된 순서의 실제 자막을 자동으로 넘기며 미리 보기 ───────── */
   var simTimer = null, simToken = 0;
   function clearSimTimer(){ if(simTimer){ clearTimeout(simTimer); simTimer = null; } }
+  function simSlideCount(){
+    var n = 0;
+    for(var i=0;i<SECTIONS.length;i++) n += (SECTIONS[i].slides || []).length;
+    return n;
+  }
+  function simHoldMs(sl){
+    var t = String((sl && sl.text) || '').replace(/\s+/g, ' ').trim();
+    var hasTr = false;
+    if(sl && sl.tr){
+      LANG_ORDER.forEach(function(l){ if(state.langs.indexOf(l) !== -1 && sl.tr[l]) hasTr = true; });
+    }
+    return Math.max(2200, Math.min(7000, 1300 + t.length * 50 + (hasTr ? 900 : 0)));
+  }
   function stopSim(doRender){
     simToken++; clearSimTimer();
-    state.sim.on = false; state.sim.phase = 'idle'; state.sim.shown = 0;
+    state.sim.on = false; state.sim.phase = 'idle';
     if(doRender !== false) renderAll();
   }
   function startSim(){
     simToken++; clearSimTimer();
-    state.sim = { on:true, idx:0, phase:'kr', shown:0 };
-    state.blank = false; state.confirmDel = null;
-    renderAll();
-    runSimSentence(simToken, 0);
-  }
-  function runSimSentence(token, i){
-    if(token !== simToken) return;
-    if(i >= SIM.length){
-      state.sim.on = false; state.sim.phase = 'done'; state.sim.idx = SIM.length - 1;
-      renderAll();
-      toast('실시간 자막 시뮬레이션이 끝났습니다');
+    if(!simSlideCount()){
+      toast('먼저 설교문을 불러오거나 자막을 선택해 주세요.');
       return;
     }
-    state.sim.idx = i; state.sim.phase = 'kr'; state.sim.shown = 0;
-    tickRender();
-    var full = SIM[i].kr;
-    function step(){
-      if(token !== simToken) return;
-      state.sim.shown = Math.min(full.length, state.sim.shown + 1);
-      tickRender();
-      if(state.sim.shown < full.length){
-        simTimer = setTimeout(step, 42 + Math.random() * 26);
-      } else {
-        state.sim.phase = 'tr'; tickRender();
-        simTimer = setTimeout(function(){
-          if(token !== simToken) return;
-          state.sim.phase = 'hold'; tickRender();
-          simTimer = setTimeout(function(){ runSimSentence(token, i + 1); }, 1500);
-        }, 620);
-      }
+    /* 현재 선택된 순서의 현재 장부터 그 순서의 마지막 장까지 재생합니다 */
+    var si = state.sel.si;
+    if(!SECTIONS[si] || !SECTIONS[si].slides.length){
+      si = -1;
+      for(var k=0;k<SECTIONS.length;k++){ if(SECTIONS[k].slides.length){ si = k; break; } }
     }
-    simTimer = setTimeout(step, 260);
+    var sec = SECTIONS[si];
+    var startJ = (si === state.sel.si) ? Math.max(0, Math.min(state.sel.j, sec.slides.length - 1)) : 0;
+    state.sim = { on:true, si:si, j:startJ, startJ:startJ, endJ:sec.slides.length - 1, total:sec.slides.length - startJ, phase:'play' };
+    state.blank = false; state.confirmDel = null;
+    simShow(simToken, startJ);
+  }
+  function simShow(token, j){
+    if(token !== simToken) return;
+    var s = state.sim;
+    s.j = j;
+    moveTo({ si:s.si, j:j });
+    clearSimTimer();
+    var sl = SECTIONS[s.si].slides[j];
+    simTimer = setTimeout(function(){
+      if(token !== simToken) return;
+      if(s.j >= s.endJ){
+        s.on = false; s.phase = 'done';
+        renderAll();
+        toast('시뮬레이션 완료');
+        return;
+      }
+      simShow(token, s.j + 1);
+    }, simHoldMs(sl));
   }
 
   /* ───────── 자막 추가 · 수정 · 삭제 ───────── */
@@ -2032,6 +1995,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
   function doDelete(si, j){
     var sec = SECTIONS[si];
     if(!sec || j < 0 || j >= sec.slides.length) return;
+    if(state.sim.on) stopSim(false);
     sec.slides.splice(j, 1);
     if(state.sel.si === si){
       if(j < state.sel.j) state.sel.j--;
@@ -3844,12 +3808,12 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     openCueDialog: openCueDialog, openServerDialog: openServerDialog, openSrtDialog: openSrtDialog,
     applyCueSheet: applyCueSheet, refreshCueList: refreshCueList, applyLiveSnapshot: applyLiveSnapshot,
     buildLiveSnapshot: buildLiveSnapshot, isOutput: function(){ return IS_URL_OUTPUT; },
-    cue: function(){ return CUE; }, pin: function(){ return PIN; }, outputWindowUrl: outputWindowUrl
+    cue: function(){ return CUE; }, pin: function(){ return PIN; }, outputWindowUrl: outputWindowUrl,
+    startSim: startSim, stopSim: stopSim, simHoldMs: simHoldMs, simSlideCount: simSlideCount, renderAll: renderAll
   };
 
   window.__state = state;
   window.__sections = SECTIONS;
-  window.__sim = SIM;
   window.__goNext = goNext; window.__goPrev = goPrev;
   window.__imp = IMP;
   window.__parseSermon = parseSermon;
