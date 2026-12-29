@@ -850,6 +850,59 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
   .srv-foot .spacer{ display:none; }
   .srv-foot .btn{ flex:1 1 auto; }
 }
+
+/* ───────── 🎙 실시간 마이크 — Gemini Live (v2.0) ───────── */
+.mchip.livemic{ background:rgba(34,197,148,.92); color:#04231a; border-color:rgba(255,255,255,.28); letter-spacing:.02em; }
+.mchip.livemic.override{ background:rgba(224,160,40,.94); color:#1b1405; }
+.live-bar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.tbtn.live{ flex:1 1 190px; min-height:46px; font-size:14px; border-color:rgba(62,207,154,.45); background:linear-gradient(180deg, rgba(24,74,62,.55), rgba(15,42,40,.55)); color:#c9f5e3; }
+.tbtn.live:hover{ border-color:rgba(62,207,154,.8); background:linear-gradient(180deg, rgba(30,92,76,.65), rgba(18,52,48,.65)); }
+.tbtn.live.is-on{ border-color:rgba(255,120,120,.6); background:rgba(224,54,54,.18); color:#ffd0d0; }
+.tbtn.live .ic{ width:17px; height:17px; }
+.live-state{ display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 10px; border-radius:99px; border:1px solid var(--line-2); background:rgba(147,177,214,.08); font-size:11.5px; font-weight:800; color:var(--ink-2); white-space:nowrap; max-width:100%; }
+.live-state[data-state="token"], .live-state[data-state="connecting"]{ color:#ffe1a8; border-color:var(--gold-line); }
+.live-state[data-state="streaming"]{ color:#ffd0d0; border-color:rgba(255,120,120,.6); background:rgba(224,54,54,.18); }
+.live-state[data-state="reconnecting"]{ color:#ffe1a8; border-color:rgba(224,160,40,.6); background:rgba(224,160,40,.14); }
+.live-state[data-state="error"]{ color:#ffc9c9; border-color:rgba(255,120,120,.55); background:rgba(224,54,54,.14); }
+.btn-return-live{ min-height:46px; padding:0 14px; border-radius:12px; border:1px solid var(--gold-line); background:var(--gold-bg); color:#f5e2bb; font-size:13px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.btn-return-live:hover{ background:rgba(217,179,104,.24); }
+.live-box{ margin-top:11px; padding-top:10px; border-top:1px dashed var(--line-2); }
+.live-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.live-title{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--ink); min-width:0; }
+.live-title em{ font-style:normal; font-size:10px; font-weight:800; letter-spacing:.03em; color:#9be3c4; background:rgba(62,207,154,.14); border:1px solid rgba(62,207,154,.35); padding:1px 6px; border-radius:99px; white-space:nowrap; }
+.live-title .ic{ width:15px; height:15px; color:#7fe0bd; }
+.live-desc{ margin:6px 0 9px; font-size:11.5px; line-height:1.5; color:var(--muted); word-break:keep-all; }
+.btn-live-mic{ width:100%; min-height:46px; border-radius:11px; border:1px solid rgba(62,207,154,.5); background:linear-gradient(180deg, rgba(28,110,88,.5), rgba(16,62,54,.55)); color:#d6f8ea; font-weight:800; font-size:13.5px; display:flex; align-items:center; justify-content:center; gap:7px; cursor:pointer; transition:.15s; }
+.btn-live-mic:hover{ background:linear-gradient(180deg, rgba(34,128,102,.6), rgba(18,72,62,.62)); }
+.btn-live-mic.is-on{ border-color:rgba(255,120,120,.6); background:rgba(224,54,54,.2); color:#ffd6d6; }
+.btn-live-mic:disabled{ opacity:.6; cursor:wait; }
+.live-row{ margin-top:9px; }
+.live-dev-sel{ width:100%; height:36px; border-radius:9px; border:1px solid var(--line-2); background:var(--panel); color:var(--ink); font-size:12.5px; padding:0 8px; min-width:0; }
+.live-meter{ margin-top:9px; height:8px; border-radius:99px; background:rgba(147,177,214,.16); overflow:hidden; }
+.live-meter i{ display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#3ecf9a,#d9b368 70%,#ff6b6b); transition:width .08s linear; }
+.live-level-row{ display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:3px; }
+.live-ctx{ display:flex; align-items:center; gap:7px; margin-top:8px; font-size:12px; color:var(--ink-2); cursor:pointer; }
+.live-ctx input{ width:15px; height:15px; accent-color:var(--gold); flex:none; }
+.live-tr-head{ display:flex; align-items:center; gap:6px; margin-top:11px; }
+.live-tr-title{ font-size:12px; font-weight:800; color:var(--ink-2); }
+.live-tr-count{ font-size:11px; color:var(--muted); flex:1; }
+.live-transcript{ margin-top:6px; max-height:228px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding:7px; border:1px solid var(--line); border-radius:10px; background:rgba(4,9,17,.5); }
+.live-tr-empty{ font-size:11.5px; color:var(--faint); padding:4px 2px; }
+.live-tr-item{ border:1px solid var(--line); border-radius:9px; padding:6px 8px; background:rgba(19,35,59,.72); }
+.live-tr-item.is-live{ border-color:var(--gold-line); background:rgba(34,54,86,.85); }
+.live-tr-top{ display:flex; align-items:center; gap:6px; margin-bottom:2px; }
+.live-tr-time{ font-family:var(--mono); font-size:10.5px; color:var(--muted); flex:none; }
+.live-tr-flag{ font-size:10px; font-weight:800; color:#1b2a4a; background:var(--gold-2); padding:0 5px; border-radius:4px; }
+.live-tr-flag.err{ background:#ff8f8f; color:#3a0b0b; }
+.live-tr-flag.wait{ background:rgba(147,177,214,.3); color:var(--ink-2); }
+.live-tr-ko{ font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; }
+.live-tr-tr{ margin-top:3px; display:flex; flex-direction:column; gap:2px; }
+.live-tr-line{ display:flex; gap:5px; font-size:11.5px; color:var(--ink-2); line-height:1.4; word-break:break-word; }
+.live-tr-line .tag{ flex:none; font-size:9.5px; font-weight:800; letter-spacing:.04em; color:#1b2a4a; background:var(--gold-2); padding:1px 4px; border-radius:4px; height:15px; line-height:13px; }
+@media (max-width:420px){
+  .live-bar .tbtn.live{ flex-basis:100%; }
+  .live-bar .btn-return-live{ flex:1 1 100%; justify-content:center; }
+}
 </style>
 </head>
 <body>
@@ -1118,6 +1171,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
           <span class="mchip onair" id="monStatus"><i class="dot"></i>ON AIR</span>
           <span class="mchip warn" id="monBlank" hidden>자막 숨김 · BLANK</span>
           <span class="mchip sim" id="monSim" hidden><svg class="ic"><use href="#i-play"/></svg>시뮬레이션 재생 중</span>
+          <span class="mchip livemic" id="monLive" hidden><svg class="ic"><use href="#i-mic"/></svg><span id="monLiveTxt">실시간 마이크 송출 중</span></span>
         </div>
         <span class="mchip ghost-tag">송출 미리보기 · 16:9</span>
       </div>
@@ -1127,6 +1181,12 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
       <button type="button" class="tbtn" id="prevBtn"><svg class="ic"><use href="#i-prev"/></svg>이전<kbd>←</kbd></button>
       <button type="button" class="tbtn blank" id="blankBtn" aria-pressed="false"><svg class="ic"><use href="#i-hide"/></svg><span id="blankBtnTxt">자막 숨김</span><kbd>B</kbd></button>
       <button type="button" class="tbtn next" id="nextBtn">다음<svg class="ic"><use href="#i-next"/></svg><kbd>Space</kbd></button>
+    </div>
+
+    <div class="live-bar" id="liveBar" role="group" aria-label="실시간 마이크 제어">
+      <button type="button" class="tbtn live" id="liveMicBtnTop" aria-pressed="false"><svg class="ic"><use href="#i-mic"/></svg><span id="liveMicBtnTopTxt">🎙 실시간 마이크 시작</span></button>
+      <span class="live-state" id="liveStateTop" data-state="idle" role="status" aria-live="polite">대기</span>
+      <button type="button" class="btn-return-live" id="liveReturnBtn" hidden>↩ 실시간 자막으로 복귀 <kbd>Space</kbd></button>
     </div>
 
     <div class="now-bar panel">
@@ -1191,7 +1251,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     <section class="panel side-card" aria-label="자막 언어 · 번역 설정">
       <div class="card-head">
         <h2><svg class="ic"><use href="#i-globe"/></svg>자막 언어 · 번역</h2>
-        <span class="badge-soft">2단계 확장</span>
+        <span class="badge-soft">v2 실시간</span>
       </div>
       <div class="field" style="margin-top:0">
         <span class="f-label">자막 언어</span>
@@ -1241,6 +1301,28 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
           <div class="sim-bar"><i id="simBarFill"></i></div>
           <div class="sim-meta"><span id="simCount">자막 1 / 1</span><span id="simPhase"></span></div>
         </div>
+      </div>
+      <div class="live-box" id="liveBox">
+        <div class="live-head">
+          <span class="live-title"><svg class="ic"><use href="#i-mic"/></svg>실시간 마이크 <em>Gemini Live</em></span>
+          <span class="live-state" id="liveState" data-state="idle" role="status" aria-live="polite">대기</span>
+        </div>
+        <p class="live-desc">강대상 마이크 소리를 실시간으로 받아 적어(한국어) 영어·베트남어·일본어·중국어 간체로 번역합니다. ⚙ 서버 연결이 필요합니다.</p>
+        <button type="button" class="btn-live-mic" id="liveMicBtn" aria-pressed="false">🎙 실시간 마이크 시작</button>
+        <div class="tr-status" id="liveMsg" role="status" aria-live="polite"></div>
+        <div class="live-row">
+          <label class="f-label" for="liveDeviceSel">마이크 입력 장치</label>
+          <select id="liveDeviceSel" class="live-dev-sel" aria-label="마이크 입력 장치"><option value="">기본 마이크</option></select>
+        </div>
+        <div class="live-meter" id="liveMeter" aria-hidden="true"><i id="liveMeterFill"></i></div>
+        <div class="live-level-row"><span>입력 음량</span><span id="liveLevelTxt">0%</span></div>
+        <label class="live-ctx" for="liveContextChk"><input type="checkbox" id="liveContextChk" checked> 현재 설교 문맥 함께 전달</label>
+        <div class="live-tr-head">
+          <span class="live-tr-title">실시간 자막 기록</span>
+          <span class="live-tr-count" id="liveTrCount">0문장</span>
+          <button type="button" class="link-btn" id="liveTrClear">기록 지우기</button>
+        </div>
+        <div class="live-transcript" id="liveTranscript" role="log" aria-label="실시간 자막 기록"><div class="live-tr-empty">아직 기록이 없습니다.</div></div>
       </div>
     </section>
 
@@ -1476,6 +1558,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     <div class="seg" id="srtScopeSeg" role="group" aria-label="SRT 대상">
       <button type="button" data-scope="all" class="on" aria-pressed="true">전체 큐시트</button>
       <button type="button" data-scope="sermon" aria-pressed="false">설교 순서만</button>
+      <button type="button" data-scope="live" aria-pressed="false">실시간 기록</button>
     </div>
   </div>
   <div class="srt-row">
@@ -1596,7 +1679,8 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     style:DEFAULTS.style, fsPx:DEFAULTS.fsPx, shade:DEFAULTS.shade, bottomPx:DEFAULTS.bottomPx, pos:DEFAULTS.pos,
     trOn:true, showKorean:true, langs:['en'],
     sim:{ on:false, si:0, j:0, startJ:0, endJ:0, total:0, phase:'idle' },
-    output:false, editing:null
+    output:false, editing:null,
+    liveSub:{ active:false, override:false, seq:0, ko:'', tr:{}, partial:false, pendingTr:false }
   };
 
   /* ───────── 유틸 ───────── */
@@ -1701,6 +1785,17 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
 
   /* ───────── 렌더: 자막 오버레이 ───────── */
   function overlayData(){
+    /* 🎙 실시간 마이크(v2): 송출 중이고 수동 카드 우선 표시가 아니면 실시간 자막을 내보냅니다 */
+    var ls = state.liveSub;
+    if(ls && ls.active && !ls.override && ls.ko){
+      var ltrs = [];
+      if(state.trOn !== false && ls.tr){
+        LANG_ORDER.forEach(function(l){
+          if(state.langs.indexOf(l) !== -1 && ls.tr[l]) ltrs.push({ tag: LANGS[l].tag, text: ls.tr[l], pending: !!ls.pendingTr });
+        });
+      }
+      return { ref: '실시간 설교', live:true, text: ls.ko, caret: !!ls.partial, trs: ltrs, type: '', showKorean: state.showKorean, liveSub:true };
+    }
     /* 시뮬레이션 중에도 현재 선택된 자막(실제 큐시트 슬라이드)을 그대로 사용합니다 */
     var sl = slideAt(state.sel.si, state.sel.j);
     if(!sl) return { ref:'', live:false, text:'', caret:false, trs:[], type:'', showKorean: state.showKorean };
@@ -1770,6 +1865,14 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
   /* ───────── 렌더: 현재/다음 ───────── */
   function renderNow(){
     var cur = $('#nowNow'), nx = $('#nowNext');
+    var ls0 = state.liveSub;
+    if(ls0 && ls0.active && !ls0.override && ls0.ko){
+      cur.innerHTML = '<b class="nv-ref live">🎙 실시간</b><span class="nv-txt">' + esc(String(ls0.ko)) + '</span>' +
+        (ls0.partial ? '<span class="nv-flag">듣는 중</span>' : '') + (state.blank ? '<span class="nv-flag">숨김</span>' : '');
+      nx.innerHTML = ls0.partial ? '<span class="nv-txt">말씀을 듣고 받아 적는 중…</span>'
+        : (ls0.pendingTr ? '<span class="nv-txt">번역을 채우는 중…</span>' : '<span class="nv-txt">다음 문장을 기다리는 중</span>');
+      return;
+    }
     var sl = slideAt(state.sel.si, state.sel.j);
     if(sl){
       cur.innerHTML = '<b class="nv-ref' + (state.sim.on ? ' live' : '') + '">' + esc(state.sim.on ? '시뮬레이션' : (sl.ref || '자막')) + '</b><span class="nv-txt">' + esc(String(sl.text).replace(/\n/g, ' ')) + '</span>' +
@@ -1800,6 +1903,14 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     monStatus.innerHTML = state.live ? '<i class="dot"></i>ON AIR' : '<i class="dot"></i>대기 — 화면에 나가지 않음';
     $('#monBlank').hidden = !state.blank;
     $('#monSim').hidden = !state.sim.on;
+    var ml = $('#monLive');
+    if(ml){
+      ml.hidden = !LIVE.on;
+      ml.classList.toggle('override', !!LIVE.override);
+      var mt = $('#monLiveTxt');
+      if(mt) mt.textContent = LIVE.override ? '실시간 일시중지 · 수동 표시 중'
+        : (LIVE.status === 'reconnecting' ? '실시간 재연결 중…' : '실시간 마이크 송출 중');
+    }
 
     var bb = $('#blankBtn');
     bb.classList.toggle('is-on', state.blank);
@@ -1906,6 +2017,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     renderStyleUI();
     renderSimUI();
     applyBg();
+    renderLiveUI();
   }
   function tickRender(){
     renderOverlays();
@@ -1920,6 +2032,8 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     state.openSi = pos.si;
     state.blank = false;
     state.confirmDel = null;
+    /* 실시간 마이크 송출 중에 큐시트의 자막/말씀·예화 카드를 누르면 → 그 카드를 즉시 우선 표시 (세션 유지) */
+    if(LIVE.on && !LIVE.override){ LIVE.override = true; syncLiveSub(); }
     renderAll();
   }
   function sendSlide(si, j){
@@ -3396,6 +3510,8 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     if(dlg.open || impDlg.open || srvDlg.open || cueDlg.open || srtDlg.open) return;
     if(e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key;
+    /* 실시간 마이크 송출 중 수동 카드/자막을 우선 표시하고 있으면 Space·B 로 실시간 자막 복귀 */
+    if(LIVE.on && LIVE.override && (k === ' ' || k === 'Spacebar' || k === 'b' || k === 'B')){ e.preventDefault(); returnToLive(); return; }
     if(k === ' ' || k === 'Spacebar'){ e.preventDefault(); goNext(); return; }
     if(k === 'ArrowRight'){ e.preventDefault(); goNext(); return; }
     if(k === 'ArrowLeft'){ e.preventDefault(); goPrev(); return; }
@@ -3442,9 +3558,12 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     if(IS_URL_OUTPUT && p.get('bg') === 'transparent') document.body.classList.add('obs-transparent');
 
     loadRecent();
+    loadLivePrefs();
     renderCueMeta();
     renderConnBadge();
     updateGdocModeNote();
+    refreshLiveDevices();
+    renderLiveTranscript();
     if(IS_URL_OUTPUT){
       try {
         var snapRaw = localStorage.getItem(SYNC_KEY);
@@ -3627,6 +3746,9 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
       if(d && typeof d.geminiReady === 'boolean'){
         bits.push(d.geminiReady ? '✨ Gemini 번역 준비됨' : 'Gemini 키 미설정 — Google 기본 번역');
         applyGeminiReady(d.geminiReady);
+      }
+      if(d && typeof d.liveReady === 'boolean'){
+        bits.push(d.liveReady ? '🎙 실시간 마이크 준비됨' : '🎙 실시간 마이크 사용 불가 (Gemini 키 미설정)');
       }
       setSrvStatus('ok', bits.join(' · '));
     }).catch(function(err){
@@ -3950,28 +4072,63 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     var s = Math.floor(ms / 1000); ms -= s * 1000;
     return pad2(h) + ':' + pad2(m) + ':' + pad2(s) + ',' + ('00' + ms).slice(-3);
   }
+  /* 실시간 기록(🎙 마이크) 세그먼트 → SRT 본문 (선택 언어·모드 적용) */
+  function liveSrtBody(seg, o){
+    var ko = String(seg.ko || '').trim();
+    var tr = (seg.tr && seg.tr[o.lang]) ? String(seg.tr[o.lang]).trim() : '';
+    if(o.mode === 'ko') return ko;
+    if(o.mode === 'foreign') return tr;
+    return tr ? (ko + '\n' + tr) : ko;
+  }
+  /* 실시간 기록은 실제 발화 시각(t0~t1초)을 타임코드로 씁니다 */
+  function collectLiveSrtCues(o){
+    var out = [];
+    var prevEnd = 0;
+    LIVE.segments.forEach(function(seg){
+      var body = liveSrtBody(seg, o).replace(/\r\n?/g, '\n').trim();
+      if(!body) return;
+      var s0 = Math.max(0, Number(seg.t0) || 0);
+      if(s0 < prevEnd) s0 = prevEnd;
+      var s1 = Math.max(s0 + 1, Number(seg.t1) || (s0 + 2));
+      prevEnd = s1;
+      out.push({ body: body, start: s0, end: s1 });
+    });
+    return out;
+  }
   function generateSrt(opts){
     opts = opts || {};
     var o = {
-      scope: opts.scope === 'sermon' ? 'sermon' : 'all',
+      scope: opts.scope === 'sermon' ? 'sermon' : (opts.scope === 'live' ? 'live' : 'all'),
       mode: (opts.mode === 'foreign' || opts.mode === 'both') ? opts.mode : 'ko',
       lang: LANGS[opts.lang] ? opts.lang : 'en',
       includeCards: opts.includeCards !== false,
       offsetSec: Math.max(0, Number(opts.offsetSec) || 0)
     };
-    var bodies = collectSrtCues(o);
     var t = o.offsetSec;
     var parts = [];
-    bodies.forEach(function(body, i){
-      var dur = srtDurationSec(body);
-      var start = t, end = t + dur; t = end;
-      parts.push((i + 1) + '\n' + srtTime(start) + ' --> ' + srtTime(end) + '\n' + body + '\n');
-    });
+    var count = 0;
+    if(o.scope === 'live'){
+      var liveCues = collectLiveSrtCues(o);
+      liveCues.forEach(function(c, i){
+        var start = c.start + o.offsetSec, end = c.end + o.offsetSec;
+        parts.push((i + 1) + '\n' + srtTime(start) + ' --> ' + srtTime(end) + '\n' + c.body + '\n');
+      });
+      count = liveCues.length;
+      if(count) t = liveCues[count - 1].end + o.offsetSec;
+    } else {
+      var bodies = collectSrtCues(o);
+      bodies.forEach(function(body, i){
+        var dur = srtDurationSec(body);
+        var start = t, end = t + dur; t = end;
+        parts.push((i + 1) + '\n' + srtTime(start) + ' --> ' + srtTime(end) + '\n' + body + '\n');
+      });
+      count = bodies.length;
+    }
     var text = parts.join('\n');
     var suffix = o.mode === 'ko' ? 'ko' : (o.mode === 'foreign' ? o.lang : ('ko-' + o.lang));
     var safeTitle = String(CUE.title || '큐시트').replace(/[\\/:*?"<>|·•\s]+/g, '');
-    var fname = '슼방송실매니져_' + safeTitle + (CUE.date ? '_' + CUE.date : '') + '_' + suffix + '.srt';
-    return { text: text, count: bodies.length, durationSec: t, fileName: fname, opts: o };
+    var fname = '슼방송실매니져_' + safeTitle + (CUE.date ? '_' + CUE.date : '') + (o.scope === 'live' ? '_실시간' : '') + '_' + suffix + '.srt';
+    return { text: text, count: count, durationSec: t, fileName: fname, opts: o };
   }
   function syncSrtSegs(){
     $$('#srtScopeSeg button').forEach(function(b){ var on = b.dataset.scope === SRT.scope; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -3984,7 +4141,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     var sample = res.text ? res.text.split('\n\n').slice(0, 2).join('\n\n') : '';
     $('#srtPreview').textContent = res.count
       ? (sample + (res.count > 2 ? '\n\n… (총 ' + res.count + '개 자막)' : ''))
-      : '이 설정으로 내보낼 자막이 없습니다. (외국어 번역이 없는 자막뿐입니다)';
+      : (SRT.scope === 'live' ? '실시간 자막 기록이 없습니다. 실시간 마이크로 송출한 뒤 다시 열어 주세요.' : '이 설정으로 내보낼 자막이 없습니다. (외국어 번역이 없는 자막뿐입니다)');
     var mm = Math.floor(res.durationSec / 60), ss = Math.round(res.durationSec % 60);
     $('#srtNote').textContent = res.count
       ? ('자막 ' + res.count + '개 · 총 길이 ' + mm + ':' + pad2(ss) + ' · 파일 ' + res.fileName)
@@ -4020,6 +4177,579 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     closeSrtDialog();
   }
 
+  /* ════════════════════════════════════════════════════════════════
+     🎙 실시간 마이크 (v2.0) — Gemini Live WebSocket + 일회용 임시 토큰
+     · 마이크 → AudioContext(16kHz 리샘플) → AudioWorklet(폴백 ScriptProcessor)
+       → Int16 PCM(base64) → realtimeInput.audio (audio/pcm;rate=16000)
+     · 한국어 interim(듣는 중) → 확정(inputTranscription) 세그먼트 →
+       translateBatch(✨ Gemini, 설교 문맥·용어집) 로 en·vi·ja·zh 번역
+     ════════════════════════════════════════════════════════════════ */
+  var LIVE_LANGS = ['en', 'vi', 'ja', 'zh'];
+  var LIVE_DEV_KEY = 'scbm_live_dev_v1';
+  var LIVE_CTX_KEY = 'scbm_live_ctx_v1';
+  var LIVE_WORKLET_NAME = 'scbm-pcm16k-tap';
+  var LIVE_WORKLET_CODE = [
+    'class Pcm16kTap extends AudioWorkletProcessor {',
+    '  constructor(){ super(); this.step = sampleRate / 16000; this.t = 0; this.prev = 0; this.buf = new Float32Array(1600); this.n = 0; this.peak = 0; }',
+    '  process(inputs){',
+    '    var ch = inputs[0] && inputs[0][0];',
+    '    if(!ch || !ch.length) return true;',
+    '    for(var i=0;i<ch.length;i++){ var a = ch[i] < 0 ? -ch[i] : ch[i]; if(a > this.peak) this.peak = a; }',
+    '    var t = this.t, step = this.step, buf = this.buf;',
+    '    while(t < ch.length - 1){',
+    '      var i0 = Math.floor(t), f = t - i0;',
+    '      var a0 = i0 < 0 ? this.prev : ch[i0];',
+    '      var b0 = (i0 + 1 < ch.length) ? ch[i0 + 1] : ch[ch.length - 1];',
+    '      buf[this.n++] = a0 + (b0 - a0) * f;',
+    '      t += step;',
+    '      if(this.n >= 1600){ var out = this.buf; this.port.postMessage({ pcm: out, peak: this.peak }, [out]); this.buf = new Float32Array(1600); buf = this.buf; this.n = 0; this.peak = 0; }',
+    '    }',
+    '    this.t = t - ch.length; this.prev = ch[ch.length - 1];',
+    '    return true;',
+    '  }',
+    '}',
+    'registerProcessor("' + LIVE_WORKLET_NAME + '", Pcm16kTap);'
+  ].join('\n');
+
+  var LIVE = {
+    on: false, status: 'idle', detail: '',
+    ws: null, token: '', model: '', wsUrl: '', constrained: true, setupMsg: null,
+    languages: LIVE_LANGS.slice(),
+    stream: null, ac: null, node: null, src: null, sink: null,
+    deviceId: '', ctxOn: true,
+    override: false, segment: null, segments: [], seq: 0,
+    startedAt: 0, reconnects: 0, reconnectTimer: null,
+    translating: false, trQueue: [],
+    pending: new Float32Array(1600), pendingLen: 0,
+    sentChunks: 0, sentBytes: 0,
+    lastInterimAt: 0, lastFinal: '', _onSetupComplete: null, _toastErrShown: false, _meter: 0
+  };
+
+  function liveStatusText(st){
+    if(st === 'token') return '토큰 발급 중…';
+    if(st === 'connecting') return '마이크 연결 중…';
+    if(st === 'streaming') return '🔴 실시간 송출 중';
+    if(st === 'reconnecting') return '재연결 중…';
+    if(st === 'error') return '오류';
+    return '대기';
+  }
+  function setLiveStatus(st, detail){
+    LIVE.status = st; LIVE.detail = detail || '';
+    renderLiveUI();
+  }
+  function renderLiveUI(){
+    var el1 = $('#liveState');
+    if(el1){ el1.dataset.state = LIVE.status; el1.textContent = liveStatusText(LIVE.status); el1.title = LIVE.detail || ''; }
+    var el2 = $('#liveStateTop');
+    if(el2){ el2.dataset.state = LIVE.status; el2.textContent = liveStatusText(LIVE.status); el2.title = LIVE.detail || ''; }
+    var lab = LIVE.on ? '⏹ 실시간 정지' : '🎙 실시간 마이크 시작';
+    var b1 = $('#liveMicBtn');
+    if(b1){ b1.textContent = lab; b1.classList.toggle('is-on', LIVE.on); b1.setAttribute('aria-pressed', LIVE.on ? 'true' : 'false'); }
+    var b2 = $('#liveMicBtnTop');
+    if(b2){ b2.classList.toggle('is-on', LIVE.on); b2.setAttribute('aria-pressed', LIVE.on ? 'true' : 'false'); }
+    var t2 = $('#liveMicBtnTopTxt'); if(t2) t2.textContent = lab;
+    var rb = $('#liveReturnBtn'); if(rb) rb.hidden = !(LIVE.on && LIVE.override);
+    var ml = $('#monLive');
+    if(ml){
+      ml.hidden = !LIVE.on;
+      ml.classList.toggle('override', !!LIVE.override);
+      var mt = $('#monLiveTxt');
+      if(mt) mt.textContent = LIVE.override ? '실시간 일시중지 · 수동 표시 중' : (LIVE.status === 'reconnecting' ? '실시간 재연결 중…' : '실시간 마이크 송출 중');
+    }
+    var msg = $('#liveMsg');
+    if(msg){
+      msg.textContent = LIVE.detail || '';
+      msg.className = 'tr-status' + (LIVE.status === 'error' ? ' err' : (LIVE.status === 'streaming' ? ' ok' : ''));
+    }
+    var mf = $('#liveMeterFill'); if(mf) mf.style.width = Math.round(Math.max(0, Math.min(1, LIVE._meter)) * 100) + '%';
+    var lt = $('#liveLevelTxt'); if(lt) lt.textContent = Math.round(Math.max(0, Math.min(1, LIVE._meter)) * 100) + '%';
+  }
+  function renderLiveLevel(peak){
+    var lv = Math.max(0, Math.min(1, peak || 0));
+    LIVE._meter = LIVE._meter * 0.55 + lv * 0.45;
+    var pct = Math.min(100, Math.round(Math.pow(LIVE._meter, 0.55) * 100));
+    if(LIVE._meter < 0.004) pct = 0;
+    var mf = $('#liveMeterFill'); if(mf) mf.style.width = pct + '%';
+    var lt = $('#liveLevelTxt'); if(lt) lt.textContent = pct + '%';
+  }
+  function syncLiveSub(){
+    var seg = LIVE.segment;
+    state.liveSub = {
+      active: !!LIVE.on && LIVE.status !== 'error',
+      override: !!LIVE.override,
+      seq: seg ? seg.id : 0,
+      ko: seg ? String(seg.ko || '') : '',
+      tr: (seg && seg.tr) ? seg.tr : {},
+      partial: !!(seg && seg.partial),
+      pendingTr: !!(seg && seg.pendingTr)
+    };
+    schedulePublish();
+  }
+  function liveOverlayActive(){
+    var ls = state.liveSub;
+    return !!(ls && ls.active && !ls.override && ls.ko);
+  }
+  function liveContext(){
+    var bits = [];
+    if(CUE.title) bits.push('예배: ' + CUE.title);
+    if(CUE.scripture) bits.push('성경 본문: ' + CUE.scripture);
+    if(CUE.preacher) bits.push('설교자: ' + CUE.preacher);
+    var si = findSermonIndex();
+    var sec = (si >= 0) ? SECTIONS[si] : null;
+    if(sec){ var t = [sec.title, sec.sub].filter(Boolean).join(' · '); if(t) bits.push('설교: ' + t); }
+    return bits.join(' · ').slice(0, 400);
+  }
+
+  /* ── 시작 · 정지 ── */
+  function startLiveMic(){
+    if(LIVE.on) return;
+    if(!serverConfigured()){
+      setLiveStatus('error', '⚙ 서버 연결 후 실시간 마이크를 쓸 수 있습니다.');
+      toast('⚙ 서버 연결 후 실시간 마이크를 쓸 수 있습니다.');
+      return;
+    }
+    if(state.sim.on) stopSim(false);
+    LIVE.on = true; LIVE.override = false; LIVE.reconnects = 0;
+    LIVE.segment = null; LIVE.trQueue = []; LIVE.translating = false;   /* 기록(segments)은 정지·재시작 뒤에도 유지 — 지우기는 「기록 지우기」 버튼 */
+    LIVE.startedAt = Date.now(); LIVE.lastFinal = ''; LIVE.lastInterimAt = 0;
+    LIVE.sentChunks = 0; LIVE.sentBytes = 0; LIVE.pendingLen = 0; LIVE._toastErrShown = false;
+    LIVE.token = ''; LIVE.model = ''; LIVE.wsUrl = '';
+    state.blank = false;
+    syncLiveSub(); setLiveStatus('token', '');
+    renderLiveTranscript(); renderOverlays(); renderNow(); renderStatus(); renderLiveUI();
+    openLiveSession(true);
+  }
+
+  function openLiveSession(first){
+    var ctx = LIVE.ctxOn ? liveContext() : '';
+    var p = apiCall('createLiveToken', { langs: LIVE_LANGS.slice(), context: ctx }, 25000).then(function(data){
+      if(!LIVE.on) return null;
+      LIVE.token = (data && data.token) || '';
+      LIVE.model = (data && data.model) || '';
+      LIVE.wsUrl = (data && data.wsUrl) || '';
+      LIVE.constrained = !(data && data.constrained === false);
+      LIVE.setupMsg = (data && data.setup) || null;
+      if(data && Array.isArray(data.languages) && data.languages.length){
+        LIVE.languages = data.languages.filter(function(l){ return !!LANGS[l]; });
+        if(!LIVE.languages.length) LIVE.languages = LIVE_LANGS.slice();
+      }
+      if(!LIVE.wsUrl) throw serverErr('실시간 마이크 토큰 응답에 연결 주소(wsUrl)가 없습니다.', 'LIVE_TOKEN_FAILED');
+      if(first){
+        setLiveStatus('connecting', '');
+        return ensureLiveCapture().then(function(){ return liveSocketConnect(); });
+      }
+      setLiveStatus('connecting', '');
+      return liveSocketConnect();
+    });
+    return p.catch(function(err){ liveSessionFailed(err, first); });
+  }
+
+  function liveSessionFailed(err, first){
+    var code = err && err.code;
+    var fatal = (code === 'NO_SERVER' || code === 'PIN_REQUIRED' || code === 'PIN_INVALID' || code === 'LIVE_NOT_READY' || code === 'LIVE_TOKEN_FAILED');
+    if(!first && !fatal && LIVE.on && LIVE.reconnects <= 2){ scheduleLiveReconnect(1500); return; }
+    onLiveFailure(err);
+  }
+
+  function liveSocketConnect(){
+    return new Promise(function(resolve, reject){
+      var ws;
+      try { ws = new WebSocket(LIVE.wsUrl); } catch(err){ reject(serverErr('실시간 마이크 연결을 열지 못했습니다.', 'LIVE_WS_ERROR')); return; }
+      LIVE.ws = ws;
+      var settled = false;
+      var setupTimer = setTimeout(function(){
+        if(settled) return; settled = true;
+        if(LIVE.ws === ws) LIVE.ws = null;
+        try { ws.close(); } catch(err){ }
+        reject(serverErr('실시간 마이크 연결 시간이 초과되었습니다.', 'LIVE_TIMEOUT'));
+      }, 12000);
+      ws.onopen = function(){
+        try {
+          /* 토큰에 설정이 고정(constrained)돼 있으면 빈 setup, 아니면 서버가 준 setup 전체를 보냅니다 */
+          ws.send(JSON.stringify({ setup: LIVE.constrained ? {} : (LIVE.setupMsg || { model: 'models/' + LIVE.model }) }));
+        } catch(err){ }
+      };
+      ws.onmessage = function(ev){
+        var raw = ev && ev.data;
+        if(typeof raw !== 'string'){
+          if(raw && typeof raw.text === 'function'){ raw.text().then(handleLiveRaw).catch(function(){ }); return; }
+          return;
+        }
+        handleLiveRaw(raw);
+      };
+      ws.onerror = function(){
+        if(!settled){
+          settled = true; clearTimeout(setupTimer);
+          if(LIVE.ws === ws) LIVE.ws = null;
+          try { ws.close(); } catch(err){ }
+          reject(serverErr('실시간 마이크 연결에 실패했습니다.', 'LIVE_WS_ERROR'));
+        }
+      };
+      ws.onclose = function(ev){
+        if(LIVE.ws !== ws) return;   /* 이미 다른 소켓으로 교체됐거나 정리됨 */
+        LIVE.ws = null;
+        if(!settled){
+          settled = true; clearTimeout(setupTimer);
+          reject(serverErr('실시간 마이크 연결이 닫혔습니다 (코드 ' + ((ev && ev.code) || 0) + ').', 'LIVE_WS_CLOSED'));
+          return;
+        }
+        if(!LIVE.on) return;
+        scheduleLiveReconnect();
+      };
+      LIVE._onSetupComplete = function(){
+        if(settled) return; settled = true; clearTimeout(setupTimer); resolve();
+      };
+    });
+  }
+
+  function handleLiveRaw(raw){
+    var j = null;
+    try { j = JSON.parse(String(raw)); } catch(err){ return; }
+    if(!j || typeof j !== 'object') return;
+    if(j.setupComplete || j.setup_complete){
+      LIVE.reconnects = 0;
+      setLiveStatus('streaming', '');
+      if(LIVE._onSetupComplete){ var cb = LIVE._onSetupComplete; LIVE._onSetupComplete = null; cb(); }
+      return;
+    }
+    if(j.goAway){
+      scheduleLiveReconnect(600);
+      return;
+    }
+    var sc = j.serverContent;
+    if(sc){
+      if(sc.interimInputTranscription && typeof sc.interimInputTranscription.text === 'string'){
+        onLiveInterim(sc.interimInputTranscription.text);
+      }
+      if(sc.inputTranscription && typeof sc.inputTranscription.text === 'string'){
+        onLiveFinal(sc.inputTranscription.text);
+      }
+    }
+  }
+
+  function scheduleLiveReconnect(delayMs){
+    if(!LIVE.on) return;
+    if(LIVE.reconnectTimer) return;
+    LIVE.reconnects++;
+    if(LIVE.reconnects > 2){ onLiveFailure(serverErr('실시간 마이크 연결이 계속 끊깁니다.', 'LIVE_RECONNECT_FAILED')); return; }
+    setLiveStatus('reconnecting', '연결이 끊겨 다시 연결하는 중… (' + LIVE.reconnects + '/2)');
+    renderOverlays(); renderNow();
+    LIVE.reconnectTimer = setTimeout(function(){
+      LIVE.reconnectTimer = null;
+      if(!LIVE.on) return;
+      var old = LIVE.ws; LIVE.ws = null;
+      try { old && old.close(); } catch(err){ }
+      if(LIVE.segment && LIVE.segment.partial){ LIVE.segment = null; syncLiveSub(); renderOverlays(); renderNow(); }
+      openLiveSession(false);
+    }, delayMs || 1500);
+  }
+
+  function onLiveFailure(err){
+    var msg = (err && err.message) ? String(err.message) : '실시간 마이크 오류';
+    if(LIVE.reconnectTimer){ clearTimeout(LIVE.reconnectTimer); LIVE.reconnectTimer = null; }
+    var wasOn = LIVE.on;
+    LIVE.on = false; LIVE.override = false; LIVE.segment = null;
+    var ws = LIVE.ws; LIVE.ws = null;
+    try { ws && ws.close(); } catch(e){ }
+    cleanupLiveCapture();
+    syncLiveSub();
+    setLiveStatus('error', msg);
+    renderLiveTranscript(); renderOverlays(); renderNow(); renderStatus();
+    if(wasOn) toast('실시간 마이크를 멈췄습니다 · ' + msg + ' — 수동 큐시트는 그대로 쓸 수 있습니다');
+  }
+
+  function stopLiveMic(){
+    if(!LIVE.on && LIVE.status === 'idle') return;
+    if(LIVE.reconnectTimer){ clearTimeout(LIVE.reconnectTimer); LIVE.reconnectTimer = null; }
+    var wasOn = LIVE.on;
+    LIVE.on = false; LIVE.override = false;
+    var ws = LIVE.ws; LIVE.ws = null;
+    try { ws && ws.close(1000); } catch(err){ }
+    cleanupLiveCapture();
+    LIVE.segment = null; LIVE.trQueue = []; LIVE._onSetupComplete = null;
+    syncLiveSub();
+    setLiveStatus('idle', '');
+    renderLiveTranscript(); renderOverlays(); renderNow(); renderStatus();
+    if(wasOn) toast('실시간 마이크를 중지했습니다');
+  }
+
+  function returnToLive(){
+    if(!LIVE.on || !LIVE.override) return;
+    LIVE.override = false;
+    syncLiveSub(); renderOverlays(); renderNow(); renderStatus(); renderLiveUI();
+  }
+
+  /* ── 마이크 캡처 ── */
+  function ensureLiveCapture(){
+    if(LIVE.ac && LIVE.stream) return Promise.resolve();
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      return Promise.reject(serverErr('이 브라우저에서는 마이크를 열 수 없습니다.', 'LIVE_NO_MIC'));
+    }
+    var audioC = { echoCancellation:false, noiseSuppression:false, autoGainControl:false, channelCount:1 };
+    if(LIVE.deviceId) audioC.deviceId = { exact: LIVE.deviceId };
+    return navigator.mediaDevices.getUserMedia({ audio: audioC, video: false }).then(function(stream){
+      LIVE.stream = stream;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var ac = null;
+      try { ac = new AC({ sampleRate: 16000 }); } catch(err){ ac = null; }
+      if(!ac) ac = new AC();
+      LIVE.ac = ac;
+      try { if(ac.state === 'suspended' && ac.resume) ac.resume(); } catch(err2){ }
+      var src = ac.createMediaStreamSource(stream);
+      LIVE.src = src;
+      var sink = ac.createGain(); sink.gain.value = 0;
+      sink.connect(ac.destination);
+      LIVE.sink = sink;
+      LIVE.pendingLen = 0;
+      return setupLiveTap(ac, src, sink).then(function(){
+        refreshLiveDevices();
+      });
+    }).catch(function(err){
+      var name = (err && err.name) ? String(err.name) : '';
+      if(name === 'NotAllowedError' || name === 'SecurityError') throw serverErr('마이크 권한이 거부되었습니다. 주소창의 마이크 아이콘에서 허용해 주세요.', 'LIVE_MIC_DENIED');
+      if(name === 'NotFoundError' || name === 'OverconstrainedError') throw serverErr('선택한 마이크를 찾을 수 없습니다. 장치를 다시 골라 주세요.', 'LIVE_MIC_NOT_FOUND');
+      if(err && err.code) throw err;
+      throw serverErr('마이크를 열지 못했습니다: ' + ((err && err.message) || err), 'LIVE_MIC_ERROR');
+    });
+  }
+
+  function setupLiveTap(ac, src, sink){
+    if(ac.audioWorklet && typeof AudioWorkletNode !== 'undefined' && window.Blob && window.URL && URL.createObjectURL){
+      try {
+        var blob = new Blob([LIVE_WORKLET_CODE], { type: 'application/javascript' });
+        var url = URL.createObjectURL(blob);
+        return ac.audioWorklet.addModule(url).then(function(){
+          try { URL.revokeObjectURL(url); } catch(err){ }
+          var node = new AudioWorkletNode(ac, LIVE_WORKLET_NAME);
+          node.port.onmessage = function(ev){
+            var d = ev.data || {};
+            if(typeof d.peak === 'number') renderLiveLevel(d.peak);
+            if(d.pcm) pushLiveSamples(d.pcm);
+          };
+          src.connect(node); node.connect(sink);
+          LIVE.node = node;
+          return true;
+        }).catch(function(){ return startLiveScriptProcessor(ac, src, sink); });
+      } catch(err){ return startLiveScriptProcessor(ac, src, sink); }
+    }
+    return startLiveScriptProcessor(ac, src, sink);
+  }
+
+  function startLiveScriptProcessor(ac, src, sink){
+    var node = ac.createScriptProcessor ? ac.createScriptProcessor(2048, 1, 1) : ac.createJavaScriptNode(2048, 1, 1);
+    var ratio = (ac.sampleRate || 48000) / 16000;
+    var pos = 0, prev = 0;
+    node.onaudioprocess = function(e){
+      var ch = e.inputBuffer.getChannelData(0);
+      var peak = 0;
+      for(var i=0;i<ch.length;i++){ var a = ch[i] < 0 ? -ch[i] : ch[i]; if(a > peak) peak = a; }
+      if(peak) renderLiveLevel(peak);
+      var out = [];
+      while(pos < ch.length - 1){
+        var i0 = Math.floor(pos), f = pos - i0;
+        var a0 = i0 < 0 ? prev : ch[i0];
+        var b0 = (i0 + 1 < ch.length) ? ch[i0 + 1] : ch[ch.length - 1];
+        out.push(a0 + (b0 - a0) * f);
+        pos += ratio;
+      }
+      pos -= ch.length; prev = ch[ch.length - 1];
+      if(out.length) pushLiveSamples(out);
+    };
+    src.connect(node); node.connect(sink);
+    LIVE.node = node;
+    return Promise.resolve(false);
+  }
+
+  function pushLiveSamples(arr){
+    if(!LIVE.on) return;
+    var i = 0, n = arr.length;
+    while(i < n){
+      var take = Math.min(1600 - LIVE.pendingLen, n - i);
+      for(var k=0;k<take;k++) LIVE.pending[LIVE.pendingLen + k] = arr[i + k];
+      LIVE.pendingLen += take; i += take;
+      if(LIVE.pendingLen >= 1600){ sendLiveChunk(LIVE.pending, 1600); LIVE.pendingLen = 0; }
+    }
+  }
+  function liveB64(i16){
+    var u8 = new Uint8Array(i16.buffer, i16.byteOffset, i16.byteLength);
+    var s = '', CH = 0x8000;
+    for(var i=0;i<u8.length;i+=CH){ s += String.fromCharCode.apply(null, u8.subarray(i, Math.min(u8.length, i + CH))); }
+    return btoa(s);
+  }
+  function sendLiveChunk(f32, len){
+    var ws = LIVE.ws;
+    if(!ws || ws.readyState !== 1) return;
+    var i16 = new Int16Array(len);
+    for(var i=0;i<len;i++){
+      var s = Math.max(-1, Math.min(1, f32[i]));
+      i16[i] = s < 0 ? Math.round(s * 0x8000) : Math.round(s * 0x7FFF);
+    }
+    var b64 = liveB64(i16);
+    try {
+      ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64, mimeType: 'audio/pcm;rate=16000' } } }));
+      LIVE.sentChunks++; LIVE.sentBytes += len * 2;
+    } catch(err){ }
+  }
+  function cleanupLiveCapture(){
+    try { if(LIVE.node){ if(LIVE.node.port) LIVE.node.port.onmessage = null; LIVE.node.onaudioprocess = null; if(LIVE.node.disconnect) LIVE.node.disconnect(); } } catch(e1){ }
+    try { if(LIVE.src && LIVE.src.disconnect) LIVE.src.disconnect(); } catch(e2){ }
+    try { if(LIVE.sink && LIVE.sink.disconnect) LIVE.sink.disconnect(); } catch(e3){ }
+    try { if(LIVE.stream && LIVE.stream.getTracks) LIVE.stream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){ } }); } catch(e4){ }
+    try { if(LIVE.ac && LIVE.ac.close) LIVE.ac.close(); } catch(e5){ }
+    LIVE.node = null; LIVE.src = null; LIVE.sink = null; LIVE.stream = null; LIVE.ac = null;
+    LIVE.pendingLen = 0; LIVE._meter = 0;
+    renderLiveLevel(0);
+  }
+
+  function refreshLiveDevices(){
+    if(!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return Promise.resolve();
+    var sel = $('#liveDeviceSel');
+    if(!sel) return Promise.resolve();
+    return navigator.mediaDevices.enumerateDevices().then(function(list){
+      var cur = LIVE.deviceId || sel.value || '';
+      var html = '<option value="">기본 마이크</option>';
+      var n = 0;
+      (list || []).forEach(function(d){
+        if(!d || d.kind !== 'audioinput') return;
+        if(!d.deviceId || d.deviceId === 'default') return;
+        n++;
+        var label = d.label || ('마이크 ' + n);
+        html += '<option value="' + esc(d.deviceId) + '">' + esc(label) + '</option>';
+      });
+      sel.innerHTML = html;
+      sel.value = cur && $$('option', sel).some(function(o){ return o.value === cur; }) ? cur : '';
+      sel.disabled = false;
+    }).catch(function(){ });
+  }
+
+  /* ── 전사 → 세그먼트 → 번역 ── */
+  function liveElapsedSec(){ return Math.max(0, (Date.now() - LIVE.startedAt) / 1000); }
+
+  /* 직전 확정 문장의 꼬리가 다음 interim 앞에 겹쳐 오는 것을 떼어 냅니다 (전사 모델 특성 보정) */
+  function trimLiveOverlap(text){
+    var prev = LIVE.lastFinal || '';
+    var cur = String(text || '').trim();
+    if(!prev || !cur) return cur;
+    var max = Math.min(prev.length, cur.length, 24);
+    for(var n = max; n >= 3; n--){
+      var tail = prev.slice(prev.length - n);
+      if(cur.indexOf(tail) === 0){
+        return cur.slice(n).replace(/^[\s.,!?~·]+/, '');
+      }
+    }
+    return cur;
+  }
+
+  function onLiveInterim(text){
+    var t0 = String(text || '').replace(/\s+/g, ' ').trim();
+    if(!t0) return;
+    var t = trimLiveOverlap(t0);
+    if(!t) return;
+    if(!LIVE.segment || !LIVE.segment.partial){
+      LIVE.segment = { id: ++LIVE.seq, ko: t, tr: {}, partial: true, pendingTr: false, trErr: false, at: Date.now(), t0: liveElapsedSec(), t1: liveElapsedSec() };
+    } else {
+      LIVE.segment.ko = t; LIVE.segment.t1 = liveElapsedSec();
+    }
+    LIVE.lastInterimAt = Date.now();
+    syncLiveSub(); renderOverlays(); renderNow();
+  }
+
+  function onLiveFinal(text){
+    var t = String(text || '').replace(/\s+/g, ' ').trim();
+    if(!t) return;
+    if(t === LIVE.lastFinal) return;
+    var now = liveElapsedSec();
+    var seg;
+    if(LIVE.segment && LIVE.segment.partial){
+      seg = LIVE.segment;
+      seg.ko = t; seg.partial = false; seg.pendingTr = true; seg.trErr = false; seg.t1 = now; seg.at = Date.now();
+    } else {
+      seg = { id: ++LIVE.seq, ko: t, tr: {}, partial: false, pendingTr: true, trErr: false, at: Date.now(), t0: Math.max(0, now - 2), t1: now };
+      LIVE.segment = seg;
+    }
+    if(LIVE.segments.indexOf(seg) === -1) LIVE.segments.push(seg);
+    LIVE.lastFinal = t;
+    syncLiveSub(); renderOverlays(); renderNow(); renderLiveTranscript();
+    queueLiveTranslate(seg);
+  }
+
+  function queueLiveTranslate(seg){
+    LIVE.trQueue.push(seg);
+    drainLiveTranslate();
+  }
+  function drainLiveTranslate(){
+    if(LIVE.translating) return;
+    var seg = LIVE.trQueue.shift();
+    if(!seg) return;
+    LIVE.translating = true;
+    var langs = (LIVE.languages && LIVE.languages.length ? LIVE.languages : LIVE_LANGS).filter(function(l){ return !!LANGS[l]; });
+    var engine = (SERVER.geminiReady === false) ? 'google' : 'gemini';
+    var ctx = LIVE.ctxOn ? liveContext() : '';
+    apiCall('translateBatch', { texts: [seg.ko], langs: langs, engine: engine, context: ctx }, 30000).then(function(data){
+      var trs = (data && data.translations) || {};
+      var got = {};
+      langs.forEach(function(l){
+        var arr = trs[l];
+        if(Array.isArray(arr) && typeof arr[0] === 'string' && arr[0].trim()) got[l] = arr[0].trim();
+      });
+      seg.tr = got; seg.pendingTr = false; seg.trErr = false;
+      if(data && typeof data.geminiReady === 'boolean') applyGeminiReady(data.geminiReady);
+    }).catch(function(err){
+      seg.pendingTr = false; seg.trErr = true;
+      if(!LIVE._toastErrShown){
+        LIVE._toastErrShown = true;
+        toast('실시간 번역 요청 오류 · ' + ((err && err.message) ? err.message : '오류'));
+      }
+    }).then(function(){
+      LIVE.translating = false;
+      if(LIVE.segment === seg){ syncLiveSub(); renderOverlays(); renderNow(); }
+      renderLiveTranscript();
+      drainLiveTranslate();
+    });
+  }
+
+  /* ── 실시간 자막 기록 패널 ── */
+  function fmtLiveTime(ts){
+    var d = new Date(ts || Date.now());
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+  function renderLiveTranscript(){
+    var box = $('#liveTranscript'); if(!box) return;
+    var segs = LIVE.segments;
+    var cnt = $('#liveTrCount'); if(cnt) cnt.textContent = segs.length + '문장';
+    if(!segs.length){
+      box.innerHTML = '<div class="live-tr-empty">아직 기록이 없습니다.</div>';
+      return;
+    }
+    var html = '';
+    segs.forEach(function(seg){
+      var isCur = (LIVE.segment === seg);
+      var flags = '';
+      if(seg.pendingTr) flags += '<span class="live-tr-flag wait">번역 중…</span>';
+      if(seg.trErr) flags += '<span class="live-tr-flag err">번역 실패</span>';
+      var lines = '';
+      LANG_ORDER.forEach(function(l){
+        if(seg.tr && seg.tr[l]) lines += '<div class="live-tr-line"><span class="tag">' + LANGS[l].tag + '</span><span>' + esc(seg.tr[l]) + '</span></div>';
+      });
+      html += '<div class="live-tr-item' + (isCur ? ' is-live' : '') + '" data-id="' + seg.id + '">' +
+        '<div class="live-tr-top"><span class="live-tr-time">' + fmtLiveTime(seg.at) + '</span>' + flags + '</div>' +
+        '<div class="live-tr-ko">' + esc(seg.ko) + '</div>' +
+        (lines ? '<div class="live-tr-tr">' + lines + '</div>' : '') +
+      '</div>';
+    });
+    box.innerHTML = html;
+    box.scrollTop = box.scrollHeight;
+  }
+  function loadLivePrefs(){
+    try {
+      var d = localStorage.getItem(LIVE_DEV_KEY);
+      if(d) LIVE.deviceId = d;
+      var c = localStorage.getItem(LIVE_CTX_KEY);
+      if(c === '0') LIVE.ctxOn = false; else if(c === '1') LIVE.ctxOn = true;
+    } catch(err){ }
+    var chk = $('#liveContextChk'); if(chk) chk.checked = !!LIVE.ctxOn;
+  }
+
   /* ── ⑤ 출력 동기화 — BroadcastChannel + localStorage + URL 파라미터 ── */
   var SYNC_KEY = 'scbm_live_v1';
   var SYNC_CHANNEL = 'scbm_sync_v1';
@@ -4036,6 +4766,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
       showKorean: state.showKorean, trOn: state.trOn, langs: state.langs.slice(),
       style: state.style, fsPx: state.fsPx, shade: state.shade, bottomPx: state.bottomPx, pos: state.pos,
       bg: state.bg,
+      liveSub: state.liveSub ? JSON.parse(JSON.stringify(state.liveSub)) : null,
       cue: { title: CUE.title, date: CUE.date }
     };
   }
@@ -4103,6 +4834,14 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     if(typeof snap.shade === 'number') state.shade = snap.shade;
     if(typeof snap.bottomPx === 'number') state.bottomPx = snap.bottomPx;
     if(!PIN.bg && snap.bg && ['sermon','praise','green','transparent'].indexOf(snap.bg) !== -1) state.bg = snap.bg;
+    if(snap.liveSub && typeof snap.liveSub === 'object'){
+      state.liveSub = {
+        active: !!snap.liveSub.active, override: !!snap.liveSub.override, seq: Number(snap.liveSub.seq) || 0,
+        ko: String(snap.liveSub.ko || ''),
+        tr: (snap.liveSub.tr && typeof snap.liveSub.tr === 'object') ? snap.liveSub.tr : {},
+        partial: !!snap.liveSub.partial, pendingTr: !!snap.liveSub.pendingTr
+      };
+    } else if(snap.liveSub === null){ state.liveSub = { active:false, override:false, seq:0, ko:'', tr:{}, partial:false, pendingTr:false }; }
     renderCueMeta();
     renderConnBadge();
     renderAll();
@@ -4125,6 +4864,36 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
   }
 
   /* ── 이벤트 연결 ── */
+  $('#liveMicBtn').addEventListener('click', function(){ if(LIVE.on) stopLiveMic(); else startLiveMic(); });
+  $('#liveMicBtnTop').addEventListener('click', function(){ if(LIVE.on) stopLiveMic(); else startLiveMic(); });
+  $('#liveReturnBtn').addEventListener('click', returnToLive);
+  $('#liveContextChk').addEventListener('change', function(e){
+    LIVE.ctxOn = !!e.target.checked;
+    try { localStorage.setItem(LIVE_CTX_KEY, LIVE.ctxOn ? '1' : '0'); } catch(err){ }
+  });
+  $('#liveTrClear').addEventListener('click', function(){
+    LIVE.segments = []; LIVE.seq = 0;
+    if(LIVE.segment && !LIVE.segment.partial) LIVE.segment = null;
+    renderLiveTranscript(); syncLiveSub(); renderOverlays(); renderNow();
+    toast('실시간 자막 기록을 지웠습니다');
+  });
+  $('#liveDeviceSel').addEventListener('change', function(e){
+    LIVE.deviceId = e.target.value || '';
+    try { localStorage.setItem(LIVE_DEV_KEY, LIVE.deviceId); } catch(err){ }
+    if(LIVE.on && LIVE.stream){
+      /* 송출 중 입력 장치를 바꾸면 마이크 캡처만 다시 열고 세션은 유지합니다 */
+      try { if(LIVE.node){ if(LIVE.node.port) LIVE.node.port.onmessage = null; LIVE.node.onaudioprocess = null; LIVE.node.disconnect(); } } catch(e1){ }
+      try { if(LIVE.src) LIVE.src.disconnect(); } catch(e2){ }
+      try { if(LIVE.sink) LIVE.sink.disconnect(); } catch(e3){ }
+      try { if(LIVE.stream) LIVE.stream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){ } }); } catch(e4){ }
+      try { if(LIVE.ac) LIVE.ac.close(); } catch(e5){ }
+      LIVE.node = LIVE.src = LIVE.sink = LIVE.stream = LIVE.ac = null; LIVE.pendingLen = 0;
+      ensureLiveCapture().catch(function(err){ liveSessionFailed(err, false); });
+    }
+  });
+  if(navigator.mediaDevices && navigator.mediaDevices.addEventListener){
+    try { navigator.mediaDevices.addEventListener('devicechange', function(){ refreshLiveDevices(); }); } catch(err){ }
+  }
   $('#openServerBtn').addEventListener('click', openServerDialog);
   $('#srvClose').addEventListener('click', closeServerDialog);
   $('#srvTest').addEventListener('click', srvTest);
@@ -4180,6 +4949,16 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     trEngine: function(){ return { engine:TR_ENGINE, geminiReady:(typeof SERVER.geminiReady === 'boolean') ? SERVER.geminiReady : null }; }
   };
 
+  window.__v2 = {
+    live: LIVE,
+    liveState: function(){ return { on:LIVE.on, status:LIVE.status, statusText:liveStatusText(LIVE.status), detail:LIVE.detail, override:LIVE.override, seq:LIVE.seq, segments:LIVE.segments.length, model:LIVE.model, constrained:LIVE.constrained, sentChunks:LIVE.sentChunks, sentBytes:LIVE.sentBytes, languages:LIVE.languages.slice() }; },
+    startLiveMic: startLiveMic, stopLiveMic: stopLiveMic, returnToLive: returnToLive,
+    handleLiveRaw: handleLiveRaw, onLiveInterim: onLiveInterim, onLiveFinal: onLiveFinal,
+    liveContext: liveContext, trimLiveOverlap: trimLiveOverlap,
+    liveSub: function(){ return state.liveSub; },
+    refreshLiveDevices: refreshLiveDevices,
+    liveOverlayActive: liveOverlayActive
+  };
   window.__state = state;
   window.__sections = SECTIONS;
   window.__goNext = goNext; window.__goPrev = goPrev;
