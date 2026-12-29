@@ -555,7 +555,14 @@ input[type="range"]::-moz-range-thumb{ width:14px; height:14px; border-radius:50
 .tr-lang b{ font-size:10px; letter-spacing:.04em; color:var(--gold-2); }
 dialog.import-dlg .btn-tr{ width:auto; height:34px; margin:0; padding:0 12px; font-size:12.5px; border-radius:9px; }
 .imp-prev-tool .tr-status{ margin:0; flex-basis:100%; }
-@media (max-width:860px){ .tr-lang input{ width:18px; height:18px; } dialog.import-dlg .btn-tr{ height:40px; } }
+/* 번역 엔진 선택 (v1.2 — ✨ Gemini 설교 문맥 / Google 기본 번역) */
+.tr-engine{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap; }
+.tr-engine-row{ display:flex; align-items:center; gap:8px; margin-top:10px; }
+.tr-engine-row .f-label{ margin:0; flex:none; }
+.tr-engine-sel{ flex:1 1 auto; min-width:0; height:34px; padding:0 8px; border-radius:9px; border:1px solid var(--line-2); background:rgba(6,12,22,.7); color:var(--ink); font-size:12px; font-weight:700; outline:none; }
+.tr-engine-sel:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,179,104,.18); }
+dialog.import-dlg select.tr-engine-sel{ width:auto; height:34px; padding:0 8px; font-size:12.5px; border-radius:9px; font-weight:700; }
+@media (max-width:860px){ .tr-lang input{ width:18px; height:18px; } dialog.import-dlg .btn-tr{ height:40px; } dialog.import-dlg select.tr-engine-sel{ height:40px; } }
 .pi-trs{ margin-top:1px; font-size:11.5px; color:var(--muted); }
 .pi-trs summary{ cursor:pointer; display:flex; align-items:center; gap:4px; list-style:none; user-select:none; }
 .pi-trs summary::-webkit-details-marker{ display:none; }
@@ -1214,6 +1221,13 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
         <button type="button" class="chip-btn" data-lang="zh" aria-pressed="false" title="중국어 간체"><b>ZH</b>中文(简)</button>
         <button type="button" class="chip-btn" data-lang="vi" aria-pressed="false"><b>VI</b>Tiếng Việt</button>
       </div>
+      <div class="tr-engine-row">
+        <label class="f-label" for="sectionEngineSel">번역 엔진</label>
+        <select id="sectionEngineSel" class="tr-engine-sel" aria-label="번역 엔진" title="Gemini 는 설교 제목·본문 문맥으로 신학 용어를 정확히 번역합니다. 실패하면 Google 기본 번역으로 자동 전환됩니다.">
+          <option value="gemini">✨ Gemini (설교 문맥)</option>
+          <option value="google">Google 기본 번역</option>
+        </select>
+      </div>
       <button type="button" class="btn-tr" id="sectionTransBtn" title="현재 선택된 예배 순서에서 비어 있는 번역 칸을 영어·베트남어·일본어·중국어 간체로 채웁니다">🌐 현재 순서 자동 번역</button>
       <div class="tr-status" id="sectionTransStatus" role="status" aria-live="polite"></div>
       <div class="sim-box">
@@ -1360,7 +1374,13 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
           <label class="tr-lang"><input type="checkbox" class="tr-lang-chk" id="trChkJa" data-lang="ja" checked><span><b>JA</b> 일본어</span></label>
           <label class="tr-lang"><input type="checkbox" class="tr-lang-chk" id="trChkZh" data-lang="zh" checked><span><b>ZH</b> 중국어(간체)</span></label>
         </div>
-        <button type="button" class="btn-tr" id="prepTransBtn" title="비어 있는 번역 칸만 무료 자동 번역으로 채웁니다 (이미 채워진 번역은 그대로 유지)">🌐 자동 번역 채우기</button>
+        <label class="tr-engine" for="prepEngineSel"><span>번역 엔진</span>
+          <select id="prepEngineSel" class="tr-engine-sel" aria-label="번역 엔진" title="Gemini 는 설교 제목·본문 문맥으로 신학 용어를 정확히 번역합니다. 실패하면 Google 기본 번역으로 자동 전환됩니다.">
+            <option value="gemini">✨ Gemini (설교 문맥)</option>
+            <option value="google">Google 기본 번역</option>
+          </select>
+        </label>
+        <button type="button" class="btn-tr" id="prepTransBtn" title="비어 있는 번역 칸만 자동 번역으로 채웁니다 (이미 채워진 번역은 그대로 유지)">🌐 자동 번역 채우기</button>
         <div class="tr-status" id="prepTransStatus" role="status" aria-live="polite"></div>
       </div>
       <div class="prep-list" id="prepList"></div>
@@ -2970,12 +2990,71 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
   });
 
   /* ════════════════════════════════════════════════════════════════
-     🌐 무료 자동 번역 채우기 (v1.1 — 서버 translateBatch · LanguageApp)
+     🌐 자동 번역 채우기 (v1.2 — 서버 translateBatch · ✨ Gemini / Google 폴백)
      ════════════════════════════════════════════════════════════════ */
   var TR_CHUNK = 20;                     /* 한 번에 20건씩 translateBatch 호출 (서버 허용 최대 40건) */
   var TR_BUSY = false;
   var TR_STATE = { mode:'', done:0, total:0 };
   var LANG_SERVICE_MSG = '⚙ 서버 연결 후 무료 자동 번역을 쓸 수 있습니다.';
+
+  /* ── 번역 엔진 선택 (v1.2) — 'gemini' ✨ Gemini (설교 문맥) / 'google' Google 기본 번역 ── */
+  var TR_ENGINE_KEY = 'scbm_tr_engine_v1';
+  var TR_ENGINE = 'gemini';              /* 기본: Gemini. 서버에 Gemini 키가 없으면 ping·번역 응답의 geminiReady:false 로 Google 기본 번역에 자동 선택 */
+  function loadTrEngine(){
+    TR_ENGINE = 'gemini';
+    try { var v = localStorage.getItem(TR_ENGINE_KEY); if(v === 'google' || v === 'gemini') TR_ENGINE = v; } catch(err){ }
+  }
+  function saveTrEngine(){ try { localStorage.setItem(TR_ENGINE_KEY, TR_ENGINE); } catch(err){ } }
+  function renderTrEngine(){
+    ['#prepEngineSel', '#sectionEngineSel'].forEach(function(sel){
+      var el = $(sel); if(el) el.value = TR_ENGINE;
+    });
+  }
+  function setTrEngine(v){
+    if(v !== 'google' && v !== 'gemini') return;
+    TR_ENGINE = v; saveTrEngine(); renderTrEngine();
+  }
+  /** 서버 ping·translateBatch 응답의 geminiReady 로 엔진 자동 선택 (Gemini 키가 없으면 Google 기본 번역으로) */
+  function applyGeminiReady(ready){
+    if(typeof ready !== 'boolean') return;
+    SERVER.geminiReady = ready;
+    if(ready === false && TR_ENGINE === 'gemini'){ TR_ENGINE = 'google'; saveTrEngine(); renderTrEngine(); }
+  }
+  /** 실제 사용된 엔진(engineUsed) → 완료 문구용 라벨 */
+  function trEngineText(engineUsed){
+    if(engineUsed === 'gemini') return '✨ Gemini';
+    if(engineUsed === 'google-fallback') return '⚠ Gemini 폴백 → Google 기본 번역';
+    if(engineUsed === 'google') return 'Google 기본 번역';
+    return '';
+  }
+  function trDoneMsg(filled, tags, res){
+    var msg = filled + '장 번역 완료';
+    var et = trEngineText(res && res.engineUsed);
+    if(et) msg += ' · ' + et;
+    msg += ' (' + tags + ')';
+    if(res && res.warnings && res.warnings.length) msg += ' · 경고 ' + res.warnings.length + '건';
+    return msg;
+  }
+  /** 설교문 불러오기 미리보기 — 설교 제목·본문·설교자 문맥 힌트 */
+  function trContextPrep(){
+    var bits = [];
+    var t = (($('#impTitleIn') && $('#impTitleIn').value) || '').trim();
+    var sc = (($('#impScriptureIn') && $('#impScriptureIn').value) || '').trim();
+    var pr = (($('#impPreacherIn') && $('#impPreacherIn').value) || '').trim();
+    if(t) bits.push('설교 제목: ' + t);
+    if(sc) bits.push('성경 본문: ' + sc);
+    if(pr) bits.push('설교자: ' + pr);
+    return bits.join(' · ').slice(0, 400);
+  }
+  /** 현재 순서 자동 번역 — 큐시트 제목·본문·설교자·예배 순서 문맥 힌트 */
+  function trContextCue(sec){
+    var bits = [];
+    if(CUE.title) bits.push('예배: ' + CUE.title);
+    if(CUE.scripture) bits.push('성경 본문: ' + CUE.scripture);
+    if(CUE.preacher) bits.push('설교자: ' + CUE.preacher);
+    if(sec) bits.push('예배 순서: ' + [sec.no, sec.title].filter(Boolean).join(' '));
+    return bits.join(' · ').slice(0, 400);
+  }
 
   function trFilledStr(v){ return (v === null || v === undefined) ? '' : String(v).trim(); }
   function trMissingLangs(tr, langs){
@@ -3014,10 +3093,15 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     return TR_ORDER.filter(function(l){ return picked.indexOf(l) !== -1; });
   }
 
-  /** entries 를 20건씩 청크로 나눠 translateBatch 호출. 항목별 에러는 그 항목만 비우고 계속 진행. */
-  function runTranslateEntries(entries, onProgress){
+  /** entries 를 20건씩 청크로 나눠 translateBatch 호출. 항목별 에러는 그 항목만 비우고 계속 진행.
+   *  opts: { engine:'gemini'|'google', context:'설교 제목·본문 문맥 힌트' } — 실제 사용된 엔진은 응답 engineUsed 로 모읍니다. */
+  function runTranslateEntries(entries, onProgress, opts){
+    opts = opts || {};
+    var engine = (opts.engine === 'google') ? 'google' : 'gemini';
+    var context = opts.context ? String(opts.context) : '';
     var total = entries.length, done = 0;
     var warnings = [], failedChunks = 0;
+    var sawGemini = false, sawGoogle = false, sawFallback = false, modelUsed = '';
     var chunks = [];
     for(var i=0;i<entries.length;i+=TR_CHUNK) chunks.push(entries.slice(i, i+TR_CHUNK));
     var chain = Promise.resolve();
@@ -3027,9 +3111,16 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
         chunk.forEach(function(e){ e.langs.forEach(function(l){ need[l] = true; }); });
         var useLangs = TR_ORDER.filter(function(l){ return !!need[l]; });
         var texts = chunk.map(function(e){ return String(e.text == null ? '' : e.text); });
-        return apiCall('translateBatch', { texts: texts, langs: useLangs }, 60000).then(function(data){
+        return apiCall('translateBatch', { texts: texts, langs: useLangs, engine: engine, context: context }, 90000).then(function(data){
           var trs = (data && data.translations) || {};
           if(data && Array.isArray(data.warnings)) warnings = warnings.concat(data.warnings);
+          if(data){
+            if(typeof data.geminiReady === 'boolean') applyGeminiReady(data.geminiReady);
+            if(data.engineUsed === 'gemini') sawGemini = true;
+            else if(data.engineUsed === 'google-fallback') sawFallback = true;
+            else if(data.engineUsed === 'google') sawGoogle = true;
+            if(data.modelUsed) modelUsed = String(data.modelUsed);
+          }
           chunk.forEach(function(e, k){
             var got = {};
             useLangs.forEach(function(l){
@@ -3049,7 +3140,11 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
         });
       });
     });
-    return chain.then(function(){ return { total: total, done: done, warnings: warnings, failedChunks: failedChunks }; });
+    return chain.then(function(){
+      var engineUsed = sawFallback ? 'google-fallback' : (sawGemini ? 'gemini' : (sawGoogle ? 'google' : ''));
+      return { total: total, done: done, warnings: warnings, failedChunks: failedChunks,
+               engineUsed: engineUsed, modelUsed: modelUsed };
+    });
   }
 
   /** 위치 A — 설교문 불러오기 미리보기: 비어 있는 번역 칸만 선택한 언어로 채움 */
@@ -3088,21 +3183,22 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
 
     TR_BUSY = true; TR_STATE = { mode:'prep', done:0, total:entries.length };
     var applyBtn = $('#impApply'); if(applyBtn) applyBtn.disabled = true;   /* 번역 중에는 큐시트에 반영 잠금 */
+    var engine = TR_ENGINE;
+    var engineName = (engine === 'gemini') ? '✨ Gemini(설교 문맥)' : 'Google 기본 번역';
     setTrBtnBusy(btn, true, '번역 중… 0 / ' + entries.length);
-    setTrStatus(st, '', '무료 자동 번역으로 ' + entries.length + '장을 채우는 중…');
+    setTrStatus(st, '', engineName + '으로 ' + entries.length + '장을 채우는 중…');
     runTranslateEntries(entries, function(done, total){
       TR_STATE.done = done;
       if(btn && btn.disabled) setTrBtnBusy(btn, true, '번역 중… ' + done + ' / ' + total);
-      if(st) st.textContent = '무료 자동 번역으로 ' + total + '장 중 ' + done + '장 완료…';
-    }).then(function(res){
+      if(st) st.textContent = engineName + '으로 ' + total + '장 중 ' + done + '장 완료…';
+    }, { engine: engine, context: trContextPrep() }).then(function(res){
       TR_BUSY = false; TR_STATE.done = res.total;
       setTrBtnBusy(btn, false, '🌐 자동 번역 채우기');
       if(impDlg.open) renderPrep();
       var tags = trLangTags(langs);
-      var msg = filled + '장 번역 완료 (' + tags + ')';
-      if(res.warnings.length) msg += ' · 경고 ' + res.warnings.length + '건';
+      var msg = trDoneMsg(filled, tags, res);
       setTrStatus(st, 'ok', msg);
-      toast(filled + '장 번역 완료 (' + tags + ')');
+      toast(msg);
     }).catch(function(err){
       TR_BUSY = false;
       setTrBtnBusy(btn, false, '🌐 자동 번역 채우기');
@@ -3144,19 +3240,20 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     }
 
     TR_BUSY = true; TR_STATE = { mode:'section', done:0, total:entries.length };
+    var engine = TR_ENGINE;
+    var engineName = (engine === 'gemini') ? '✨ Gemini(설교 문맥)' : 'Google 기본 번역';
     setTrBtnBusy(btn, true, '번역 중… 0 / ' + entries.length);
-    setTrStatus(st, '', sec.no + ' ' + sec.title + ' — 무료 자동 번역으로 ' + entries.length + '장을 채우는 중…');
+    setTrStatus(st, '', sec.no + ' ' + sec.title + ' — ' + engineName + '으로 ' + entries.length + '장을 채우는 중…');
     runTranslateEntries(entries, function(done, total){
       TR_STATE.done = done;
       if(btn && btn.disabled) setTrBtnBusy(btn, true, '번역 중… ' + done + ' / ' + total);
       if(st) st.textContent = sec.no + ' ' + sec.title + ' — ' + done + ' / ' + total + '장 번역 중…';
-    }).then(function(res){
+    }, { engine: engine, context: trContextCue(sec) }).then(function(res){
       TR_BUSY = false; TR_STATE.done = res.total;
       setTrBtnBusy(btn, false, '🌐 현재 순서 자동 번역');
       renderAll();
       var tags = trLangTags(langs);
-      var msg = filled + '장 번역 완료 (' + tags + ')';
-      if(res.warnings.length) msg += ' · 경고 ' + res.warnings.length + '건';
+      var msg = trDoneMsg(filled, tags, res);
       setTrStatus(st, 'ok', sec.no + ' ' + sec.title + ' · ' + msg);
       toast(msg);
     }).catch(function(err){
@@ -3167,6 +3264,8 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
   }
   $('#prepTransBtn').addEventListener('click', prepTranslate);
   $('#sectionTransBtn').addEventListener('click', sectionTranslate);
+  $('#prepEngineSel').addEventListener('change', function(e){ setTrEngine(e.target.value); });
+  $('#sectionEngineSel').addEventListener('change', function(e){ setTrEngine(e.target.value); });
 
   /* ───────── 출력 전용 화면 ───────── */
   var hintTimer = null;
@@ -3319,6 +3418,8 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
   function init(){
     var p = new URLSearchParams(location.search);
     loadServer();
+    loadTrEngine();
+    renderTrEngine();
     /* 다른 탭(출력 전용 화면 등)과 공유하는 자막 언어 표시 상태 */
     try {
       var savedDisp = localStorage.getItem(DISPLAY_KEY);
@@ -3523,6 +3624,10 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
       var bits = ['연결 성공', ((d && d.service) || '슼방송실매니져') + ' 서버 v' + ((d && d.version) || '?')];
       bits.push((d && d.dbReady) ? ('구글 시트 DB 준비됨 · 큐시트 ' + ((d && d.cueSheetCount) || 0) + '개') : '구글 시트 DB는 첫 저장 때 자동으로 만듭니다');
       bits.push((d && d.pinRequired) ? 'PIN 사용 중' : 'PIN 없음');
+      if(d && typeof d.geminiReady === 'boolean'){
+        bits.push(d.geminiReady ? '✨ Gemini 번역 준비됨' : 'Gemini 키 미설정 — Google 기본 번역');
+        applyGeminiReady(d.geminiReady);
+      }
       setSrvStatus('ok', bits.join(' · '));
     }).catch(function(err){
       btn.disabled = false; btn.textContent = '연결 테스트';
@@ -4071,7 +4176,8 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     cue: function(){ return CUE; }, pin: function(){ return PIN; }, outputWindowUrl: outputWindowUrl,
     startSim: startSim, stopSim: stopSim, simHoldMs: simHoldMs, simSlideCount: simSlideCount, renderAll: renderAll,
     prepTranslate: prepTranslate, sectionTranslate: sectionTranslate,
-    trState: function(){ return { busy:TR_BUSY, mode:TR_STATE.mode, done:TR_STATE.done, total:TR_STATE.total }; }
+    trState: function(){ return { busy:TR_BUSY, mode:TR_STATE.mode, done:TR_STATE.done, total:TR_STATE.total }; },
+    trEngine: function(){ return { engine:TR_ENGINE, geminiReady:(typeof SERVER.geminiReady === 'boolean') ? SERVER.geminiReady : null }; }
   };
 
   window.__state = state;
