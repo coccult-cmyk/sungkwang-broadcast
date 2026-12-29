@@ -4202,7 +4202,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     '      var b0 = (i0 + 1 < ch.length) ? ch[i0 + 1] : ch[ch.length - 1];',
     '      buf[this.n++] = a0 + (b0 - a0) * f;',
     '      t += step;',
-    '      if(this.n >= 1600){ var out = this.buf; this.port.postMessage({ pcm: out, peak: this.peak }, [out]); this.buf = new Float32Array(1600); buf = this.buf; this.n = 0; this.peak = 0; }',
+    '      if(this.n >= 1600){ var out = this.buf; this.port.postMessage({ pcm: out, peak: this.peak }, [out.buffer]); this.buf = new Float32Array(1600); buf = this.buf; this.n = 0; this.peak = 0; }',
     '    }',
     '    this.t = t - ch.length; this.prev = ch[ch.length - 1];',
     '    return true;',
