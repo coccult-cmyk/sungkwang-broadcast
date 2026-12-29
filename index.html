@@ -533,6 +533,45 @@ input[type="range"]::-moz-range-thumb{ width:14px; height:14px; border-radius:50
 .sim-bar i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#7fa6ff,#b5c9ff); border-radius:99px; transition:width .2s linear; }
 .sim-meta{ display:flex; justify-content:space-between; margin-top:4px; font-size:11px; color:var(--muted); }
 
+/* ───────── 🌐 자동 번역 채우기 (v1.1) ───────── */
+.btn-tr{
+  width:100%; height:42px; margin-top:10px; border-radius:11px; border:1px solid var(--gold-line);
+  background:linear-gradient(180deg, rgba(217,179,104,.24), rgba(217,179,104,.13)); color:#f5e2bb;
+  font-weight:700; font-size:13.5px; display:flex; align-items:center; justify-content:center; gap:7px; cursor:pointer; transition:.15s;
+}
+.btn-tr:hover{ background:linear-gradient(180deg, rgba(217,179,104,.34), rgba(217,179,104,.2)); }
+.btn-tr:disabled{ opacity:.62; cursor:wait; }
+.spinner{ width:14px; height:14px; border-radius:50%; border:2px solid rgba(255,255,255,.28); border-top-color:currentColor; display:inline-block; flex:none; animation:spinnerSpin .75s linear infinite; }
+@keyframes spinnerSpin{ to{ transform:rotate(360deg); } }
+.tr-status{ margin-top:7px; font-size:11.5px; line-height:1.5; color:var(--muted); word-break:keep-all; }
+.tr-status:empty{ display:none; }
+.tr-status.ok{ color:#a9efd2; font-weight:600; }
+.tr-status.err{ color:#ffc9c9; font-weight:600; }
+.tr-status.warn{ color:#f5e2bb; font-weight:600; }
+.imp-prev-tool{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 8px; padding:8px 9px; border:1px solid var(--line); border-radius:11px; background:rgba(147,177,214,.05); flex:none; }
+.tr-lang-pick{ display:flex; align-items:center; gap:4px 10px; flex-wrap:wrap; }
+.tr-lang{ display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; color:var(--ink-2); cursor:pointer; white-space:nowrap; }
+.tr-lang input{ width:15px; height:15px; accent-color:var(--gold); margin:0; }
+.tr-lang b{ font-size:10px; letter-spacing:.04em; color:var(--gold-2); }
+dialog.import-dlg .btn-tr{ width:auto; height:34px; margin:0; padding:0 12px; font-size:12.5px; border-radius:9px; }
+.imp-prev-tool .tr-status{ margin:0; flex-basis:100%; }
+@media (max-width:860px){ .tr-lang input{ width:18px; height:18px; } dialog.import-dlg .btn-tr{ height:40px; } }
+.pi-trs{ margin-top:1px; font-size:11.5px; color:var(--muted); }
+.pi-trs summary{ cursor:pointer; display:flex; align-items:center; gap:4px; list-style:none; user-select:none; }
+.pi-trs summary::-webkit-details-marker{ display:none; }
+.pi-trs summary::before{ content:'▸'; font-size:10px; color:var(--faint); }
+.pi-trs[open] summary::before{ content:'▾'; }
+.pi-trs-label{ font-weight:700; color:var(--ink-2); margin-right:2px; }
+.pi-tr-tag{ font-size:9.5px; font-weight:800; padding:1px 4px; border-radius:4px; background:rgba(147,177,214,.16); color:var(--ink-2); letter-spacing:.03em; }
+.pi-tr-tag.en{ background:rgba(126,166,255,.22); color:#d5e2ff; }
+.pi-tr-tag.vi{ background:rgba(111,208,178,.2); color:#c2f1e2; }
+.pi-tr-tag.ja{ background:rgba(240,160,190,.2); color:#ffd7e4; }
+.pi-tr-tag.zh{ background:rgba(240,209,149,.22); color:#f6e2b8; }
+.pi-trs-list{ margin-top:4px; display:flex; flex-direction:column; gap:3px; }
+.pi-trs-row{ display:flex; gap:5px; align-items:baseline; }
+.pi-trs-row .pi-tr-tag{ flex:none; }
+.pi-trs-row .txt{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink-2); font-size:11.5px; }
+
 /* ───────── 토스트 · 다이얼로그 ───────── */
 .toast{
   position:fixed; left:50%; bottom:26px; transform:translate(-50%, 14px);
@@ -1172,9 +1211,11 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
       <div class="lang-chips" id="langChips" role="group" aria-label="표시할 번역 언어">
         <button type="button" class="chip-btn is-on" data-lang="en" aria-pressed="true"><b>EN</b>English</button>
         <button type="button" class="chip-btn" data-lang="ja" aria-pressed="false"><b>JA</b>日本語</button>
-        <button type="button" class="chip-btn" data-lang="zh" aria-pressed="false"><b>ZH</b>中文</button>
+        <button type="button" class="chip-btn" data-lang="zh" aria-pressed="false" title="중국어 간체"><b>ZH</b>中文(简)</button>
         <button type="button" class="chip-btn" data-lang="vi" aria-pressed="false"><b>VI</b>Tiếng Việt</button>
       </div>
+      <button type="button" class="btn-tr" id="sectionTransBtn" title="현재 선택된 예배 순서에서 비어 있는 번역 칸을 영어·베트남어·일본어·중국어 간체로 채웁니다">🌐 현재 순서 자동 번역</button>
+      <div class="tr-status" id="sectionTransStatus" role="status" aria-live="polite"></div>
       <div class="sim-box">
         <div class="sim-head">
           <span class="sim-title"><svg class="ic"><use href="#i-mic"/></svg>실시간 설교 자막 시뮬레이션</span>
@@ -1213,7 +1254,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
       <select id="fLang" aria-label="번역 언어">
         <option value="en">English</option>
         <option value="ja">日本語</option>
-        <option value="zh">中文</option>
+        <option value="zh">中文(简) · 중국어(간체)</option>
         <option value="vi">Tiếng Việt</option>
       </select>
       <input type="text" id="fTr" maxlength="200" placeholder="선택 언어의 번역문" autocomplete="off">
@@ -1311,6 +1352,16 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
       <div class="imp-prev-head">
         <div class="imp-prev-title"><svg class="ic"><use href="#i-spark"/></svg>자동 밑작업 미리보기</div>
         <div class="imp-prev-stats" id="prepStats">아직 불러온 설교문이 없습니다</div>
+      </div>
+      <div class="imp-prev-tool" role="group" aria-label="자동 번역 채우기">
+        <div class="tr-lang-pick" role="group" aria-label="번역할 언어">
+          <label class="tr-lang"><input type="checkbox" class="tr-lang-chk" id="trChkEn" data-lang="en" checked><span><b>EN</b> 영어</span></label>
+          <label class="tr-lang"><input type="checkbox" class="tr-lang-chk" id="trChkVi" data-lang="vi" checked><span><b>VI</b> 베트남어</span></label>
+          <label class="tr-lang"><input type="checkbox" class="tr-lang-chk" id="trChkJa" data-lang="ja" checked><span><b>JA</b> 일본어</span></label>
+          <label class="tr-lang"><input type="checkbox" class="tr-lang-chk" id="trChkZh" data-lang="zh" checked><span><b>ZH</b> 중국어(간체)</span></label>
+        </div>
+        <button type="button" class="btn-tr" id="prepTransBtn" title="비어 있는 번역 칸만 무료 자동 번역으로 채웁니다 (이미 채워진 번역은 그대로 유지)">🌐 자동 번역 채우기</button>
+        <div class="tr-status" id="prepTransStatus" role="status" aria-live="polite"></div>
       </div>
       <div class="prep-list" id="prepList"></div>
     </div>
@@ -1420,7 +1471,7 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
       <select id="srtLangSel" aria-label="외국어 언어">
         <option value="en">EN English</option>
         <option value="ja">JA 日本語</option>
-        <option value="zh">ZH 中文</option>
+        <option value="zh">ZH 中文(简)</option>
         <option value="vi">VI Tiếng Việt</option>
       </select>
     </label>
@@ -1465,12 +1516,13 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
 
   /* ───────── 언어 ───────── */
   var LANGS = {
-    en:{ label:'English',   tag:'EN' },
-    ja:{ label:'日本語',     tag:'JA' },
-    zh:{ label:'中文',      tag:'ZH' },
-    vi:{ label:'Tiếng Việt', tag:'VI' }
+    en:{ label:'English',   tag:'EN', ko:'영어' },
+    ja:{ label:'日本語',     tag:'JA', ko:'일본어' },
+    zh:{ label:'中文(简)',   tag:'ZH', ko:'중국어(간체)' },
+    vi:{ label:'Tiếng Việt', tag:'VI', ko:'베트남어' }
   };
   var LANG_ORDER = ['en','ja','zh','vi'];
+  var TR_ORDER = ['en','vi','ja','zh'];   /* 자동 번역 체크박스·토스트 순서 */
 
   /* ───────── 미리보기용 예시 예배 순서 (가상 데이터) ───────── */
   var SECTIONS = [
@@ -1968,21 +2020,29 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     var ref = $('#fRef').value.trim();
     var trVal = $('#fTr').value.trim();
     var lang = $('#fLang').value;
-    var tr = trVal ? (function(){ var o = {}; o[lang] = trVal; return o; })() : {};
     var ed = state.editing;
     if(!ed) return;
     var sec = SECTIONS[ed.si];
     if(ed.j === null){
-      sec.slides.push({ ref:ref, text:text, tr:tr });
+      var trNew = {}; if(trVal) trNew[lang] = trVal;
+      sec.slides.push({ ref:ref, text:text, tr:trNew });
       state.openSi = ed.si;
       toast('자막을 추가했습니다');
     } else {
       var sl = sec.slides[ed.j];
-      sl.ref = ref; sl.text = text; sl.tr = tr;
+      sl.ref = ref; sl.text = text;
+      /* 다른 언어 번역은 그대로 두고, 고른 언어 칸만 바꿉니다 (비우면 그 언어만 삭제) */
+      sl.tr = (sl.tr && typeof sl.tr === 'object') ? sl.tr : {};
+      if(trVal) sl.tr[lang] = trVal; else delete sl.tr[lang];
       toast('자막을 수정했습니다');
     }
     closeEditDialog();
     renderAll();
+  });
+  $('#fLang').addEventListener('change', function(){
+    var ed = state.editing; if(!ed || ed.j === null || ed.j === undefined) return;
+    var sec = SECTIONS[ed.si]; var sl = sec && sec.slides[ed.j];
+    $('#fTr').value = (sl && sl.tr && sl.tr[this.value]) ? sl.tr[this.value] : '';
   });
   $('#dlgClose').addEventListener('click', closeEditDialog);
   $('#dlgCancel').addEventListener('click', closeEditDialog);
@@ -2573,8 +2633,9 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
             : '') +
           '<textarea class="pi-text" data-i="' + idx + '" rows="' + rows + '" aria-label="' + (idx + 1) + '번 본문">' + esc(it.text) + '</textarea>' +
           (isCard
-            ? '<textarea class="pi-tr" data-i="' + idx + '" rows="' + trRows + '" placeholder="외국어 번역 (English) — 외국어만 모드에서 이 카드의 외국어 자막으로 나갑니다" aria-label="' + (idx + 1) + '번 외국어 번역">' + esc(trEn) + '</textarea>'
+            ? '<textarea class="pi-tr" data-i="' + idx + '" rows="' + trRows + '" placeholder="영어 번역 (English) — 직접 고치면 자동 번역보다 우선 유지됩니다" aria-label="' + (idx + 1) + '번 외국어 번역">' + esc(trEn) + '</textarea>'
             : '') +
+          trSummaryHtml(it.tr) +
         '</div>';
       });
       list.innerHTML = html;
@@ -2907,6 +2968,205 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     if(f) readImportFile(f);
   });
+
+  /* ════════════════════════════════════════════════════════════════
+     🌐 무료 자동 번역 채우기 (v1.1 — 서버 translateBatch · LanguageApp)
+     ════════════════════════════════════════════════════════════════ */
+  var TR_CHUNK = 20;                     /* 한 번에 20건씩 translateBatch 호출 (서버 허용 최대 40건) */
+  var TR_BUSY = false;
+  var TR_STATE = { mode:'', done:0, total:0 };
+  var LANG_SERVICE_MSG = '⚙ 서버 연결 후 무료 자동 번역을 쓸 수 있습니다.';
+
+  function trFilledStr(v){ return (v === null || v === undefined) ? '' : String(v).trim(); }
+  function trMissingLangs(tr, langs){
+    var out = [];
+    for(var i=0;i<langs.length;i++){ if(!trFilledStr(tr && tr[langs[i]])) out.push(langs[i]); }
+    return out;
+  }
+  function trLangTags(langs){
+    return langs.map(function(l){ return (LANGS[l] && LANGS[l].tag) || String(l).toUpperCase(); }).join('·');
+  }
+  function trSummaryHtml(tr){
+    var have = TR_ORDER.filter(function(l){ return trFilledStr(tr && tr[l]); });
+    if(!have.length) return '';
+    var rows = have.map(function(l){
+      return '<div class="pi-trs-row"><span class="pi-tr-tag ' + l + '">' + LANGS[l].tag + '</span><span class="txt" title="' + esc(tr[l]) + '">' + esc(tr[l]) + '</span></div>';
+    }).join('');
+    return '<details class="pi-trs"><summary><span class="pi-trs-label">번역</span>' +
+      have.map(function(l){ return '<span class="pi-tr-tag ' + l + '">' + LANGS[l].tag + '</span>'; }).join('') +
+      '</summary><div class="pi-trs-list">' + rows + '</div></details>';
+  }
+  function setTrStatus(el, kind, msg){
+    if(!el) return;
+    el.className = 'tr-status' + (kind ? ' ' + kind : '');
+    el.textContent = msg || '';
+  }
+  function setTrBtnBusy(btn, busy, label){
+    if(!btn) return;
+    btn.disabled = !!busy;
+    btn.classList.toggle('is-busy', !!busy);
+    if(busy) btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>' + esc(label || '번역 중…');
+    else btn.textContent = label || '';
+  }
+  function prepTranslateLangs(){
+    var picked = [];
+    $$('.tr-lang-chk').forEach(function(c){ if(c.checked) picked.push(c.dataset.lang); });
+    return TR_ORDER.filter(function(l){ return picked.indexOf(l) !== -1; });
+  }
+
+  /** entries 를 20건씩 청크로 나눠 translateBatch 호출. 항목별 에러는 그 항목만 비우고 계속 진행. */
+  function runTranslateEntries(entries, onProgress){
+    var total = entries.length, done = 0;
+    var warnings = [], failedChunks = 0;
+    var chunks = [];
+    for(var i=0;i<entries.length;i+=TR_CHUNK) chunks.push(entries.slice(i, i+TR_CHUNK));
+    var chain = Promise.resolve();
+    chunks.forEach(function(chunk){
+      chain = chain.then(function(){
+        var need = {};
+        chunk.forEach(function(e){ e.langs.forEach(function(l){ need[l] = true; }); });
+        var useLangs = TR_ORDER.filter(function(l){ return !!need[l]; });
+        var texts = chunk.map(function(e){ return String(e.text == null ? '' : e.text); });
+        return apiCall('translateBatch', { texts: texts, langs: useLangs }, 60000).then(function(data){
+          var trs = (data && data.translations) || {};
+          if(data && Array.isArray(data.warnings)) warnings = warnings.concat(data.warnings);
+          chunk.forEach(function(e, k){
+            var got = {};
+            useLangs.forEach(function(l){
+              var arr = trs[l];
+              var v = (Array.isArray(arr) && typeof arr[k] === 'string') ? arr[k] : '';
+              if(v.trim()) got[l] = v;
+            });
+            try { e.apply(got); } catch(err){ }
+          });
+        }).catch(function(err){
+          if(err && (err.code === 'NO_SERVER' || err.code === 'PIN_REQUIRED' || err.code === 'PIN_INVALID')) throw err;
+          failedChunks++;
+          warnings.push({ index: -1, lang: '', message: (err && err.message) ? err.message : '번역 요청 오류' });
+        }).then(function(){
+          done += chunk.length;
+          if(onProgress) onProgress(done, total);
+        });
+      });
+    });
+    return chain.then(function(){ return { total: total, done: done, warnings: warnings, failedChunks: failedChunks }; });
+  }
+
+  /** 위치 A — 설교문 불러오기 미리보기: 비어 있는 번역 칸만 선택한 언어로 채움 */
+  function prepTranslate(){
+    if(TR_BUSY) return;
+    var btn = $('#prepTransBtn'), st = $('#prepTransStatus');
+    if(!serverConfigured()){
+      setTrStatus(st, 'warn', LANG_SERVICE_MSG);
+      toast(LANG_SERVICE_MSG);
+      return;
+    }
+    var langs = prepTranslateLangs();
+    if(!langs.length){ setTrStatus(st, 'err', '번역할 언어를 하나 이상 체크해 주세요.'); return; }
+    if(!IMP.items.length){ setTrStatus(st, 'err', '먼저 설교문을 불러와 주세요.'); toast('먼저 설교문을 불러와 주세요.'); return; }
+
+    var filled = 0, entries = [];
+    IMP.items.forEach(function(it, idx){
+      var need = trMissingLangs(it.tr, langs);
+      if(!need.length) return;
+      entries.push({ text: it.text, langs: need, apply: function(got){
+        var cur = IMP.items[idx];
+        if(!cur) return;
+        cur.tr = cur.tr || {};
+        var any = false;
+        Object.keys(got).forEach(function(l){
+          if(!trFilledStr(cur.tr[l])){ cur.tr[l] = got[l]; any = true; }
+        });
+        if(any) filled++;
+      }});
+    });
+    if(!entries.length){
+      var msg0 = '이미 모든 항목에 선택한 언어의 번역이 있습니다.';
+      setTrStatus(st, 'ok', msg0); toast(msg0);
+      return;
+    }
+
+    TR_BUSY = true; TR_STATE = { mode:'prep', done:0, total:entries.length };
+    var applyBtn = $('#impApply'); if(applyBtn) applyBtn.disabled = true;   /* 번역 중에는 큐시트에 반영 잠금 */
+    setTrBtnBusy(btn, true, '번역 중… 0 / ' + entries.length);
+    setTrStatus(st, '', '무료 자동 번역으로 ' + entries.length + '장을 채우는 중…');
+    runTranslateEntries(entries, function(done, total){
+      TR_STATE.done = done;
+      if(btn && btn.disabled) setTrBtnBusy(btn, true, '번역 중… ' + done + ' / ' + total);
+      if(st) st.textContent = '무료 자동 번역으로 ' + total + '장 중 ' + done + '장 완료…';
+    }).then(function(res){
+      TR_BUSY = false; TR_STATE.done = res.total;
+      setTrBtnBusy(btn, false, '🌐 자동 번역 채우기');
+      if(impDlg.open) renderPrep();
+      var tags = trLangTags(langs);
+      var msg = filled + '장 번역 완료 (' + tags + ')';
+      if(res.warnings.length) msg += ' · 경고 ' + res.warnings.length + '건';
+      setTrStatus(st, 'ok', msg);
+      toast(filled + '장 번역 완료 (' + tags + ')');
+    }).catch(function(err){
+      TR_BUSY = false;
+      setTrBtnBusy(btn, false, '🌐 자동 번역 채우기');
+      var ab = $('#impApply'); if(ab) ab.disabled = !IMP.items.length;
+      setTrStatus(st, 'err', '자동 번역에 실패했습니다 · ' + ((err && err.message) ? err.message : '오류'));
+    });
+  }
+
+  /** 위치 B — 현재 선택된 예배 순서: 비어 있는 번역 칸만 4개 언어로 채우고 모니터·출력·시뮬레이션에 바로 반영 */
+  function sectionTranslate(){
+    if(TR_BUSY) return;
+    var btn = $('#sectionTransBtn'), st = $('#sectionTransStatus');
+    if(!serverConfigured()){
+      setTrStatus(st, 'warn', LANG_SERVICE_MSG);
+      toast(LANG_SERVICE_MSG);
+      return;
+    }
+    var langs = TR_ORDER;
+    var si = state.sel.si, sec = SECTIONS[si];
+    if(!sec || !sec.slides.length){ setTrStatus(st, 'err', '현재 순서에는 번역할 자막이 없습니다.'); toast('현재 순서에는 번역할 자막이 없습니다'); return; }
+
+    var filled = 0, entries = [];
+    sec.slides.forEach(function(sl){
+      var need = trMissingLangs(sl.tr, langs);
+      if(!need.length) return;
+      entries.push({ text: sl.text, langs: need, apply: function(got){
+        sl.tr = sl.tr || {};
+        var any = false;
+        Object.keys(got).forEach(function(l){
+          if(!trFilledStr(sl.tr[l])){ sl.tr[l] = got[l]; any = true; }
+        });
+        if(any) filled++;
+      }});
+    });
+    if(!entries.length){
+      var msg0 = '현재 순서에는 비어 있는 번역 칸이 없습니다.';
+      setTrStatus(st, 'ok', msg0); toast(msg0);
+      return;
+    }
+
+    TR_BUSY = true; TR_STATE = { mode:'section', done:0, total:entries.length };
+    setTrBtnBusy(btn, true, '번역 중… 0 / ' + entries.length);
+    setTrStatus(st, '', sec.no + ' ' + sec.title + ' — 무료 자동 번역으로 ' + entries.length + '장을 채우는 중…');
+    runTranslateEntries(entries, function(done, total){
+      TR_STATE.done = done;
+      if(btn && btn.disabled) setTrBtnBusy(btn, true, '번역 중… ' + done + ' / ' + total);
+      if(st) st.textContent = sec.no + ' ' + sec.title + ' — ' + done + ' / ' + total + '장 번역 중…';
+    }).then(function(res){
+      TR_BUSY = false; TR_STATE.done = res.total;
+      setTrBtnBusy(btn, false, '🌐 현재 순서 자동 번역');
+      renderAll();
+      var tags = trLangTags(langs);
+      var msg = filled + '장 번역 완료 (' + tags + ')';
+      if(res.warnings.length) msg += ' · 경고 ' + res.warnings.length + '건';
+      setTrStatus(st, 'ok', sec.no + ' ' + sec.title + ' · ' + msg);
+      toast(msg);
+    }).catch(function(err){
+      TR_BUSY = false;
+      setTrBtnBusy(btn, false, '🌐 현재 순서 자동 번역');
+      setTrStatus(st, 'err', '자동 번역에 실패했습니다 · ' + ((err && err.message) ? err.message : '오류'));
+    });
+  }
+  $('#prepTransBtn').addEventListener('click', prepTranslate);
+  $('#sectionTransBtn').addEventListener('click', sectionTranslate);
 
   /* ───────── 출력 전용 화면 ───────── */
   var hintTimer = null;
@@ -3809,7 +4069,9 @@ body.obs-transparent .output-frame{ border:0 !important; box-shadow:none !import
     applyCueSheet: applyCueSheet, refreshCueList: refreshCueList, applyLiveSnapshot: applyLiveSnapshot,
     buildLiveSnapshot: buildLiveSnapshot, isOutput: function(){ return IS_URL_OUTPUT; },
     cue: function(){ return CUE; }, pin: function(){ return PIN; }, outputWindowUrl: outputWindowUrl,
-    startSim: startSim, stopSim: stopSim, simHoldMs: simHoldMs, simSlideCount: simSlideCount, renderAll: renderAll
+    startSim: startSim, stopSim: stopSim, simHoldMs: simHoldMs, simSlideCount: simSlideCount, renderAll: renderAll,
+    prepTranslate: prepTranslate, sectionTranslate: sectionTranslate,
+    trState: function(){ return { busy:TR_BUSY, mode:TR_STATE.mode, done:TR_STATE.done, total:TR_STATE.total }; }
   };
 
   window.__state = state;
